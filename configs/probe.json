@@ -1,0 +1,13 @@
+{
+  "model_name": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "seed": 15,
+  "round": 0,
+  "arm": "cold_start_frozen_probe",
+  "max_questions_per_cell": 8,
+  "max_input_tokens": 128,
+  "max_new_tokens": 32,
+  "do_sample": false,
+  "temperature": 0.7,
+  "allow_cpu": false
+}

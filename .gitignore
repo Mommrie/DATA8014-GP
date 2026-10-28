@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.runtime/
+.cache/
+.tools/
+.env
+.env.*
+outputs/
+*.pt
+*.safetensors
+*.zip

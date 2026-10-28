@@ -1,0 +1,2 @@
+# Optional frozen-model probe only. Keep the runtime's torch/CUDA installation.
+transformers==4.57.6

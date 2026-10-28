@@ -1,0 +1,23 @@
+{
+  "evidence_type": "analytical_illustration_no_model",
+  "proposed_shares": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "assumed_acceptance_rates": [
+    0.9,
+    0.6,
+    0.3,
+    0.1
+  ],
+  "expected_accepted_shares": [
+    0.47368421052631576,
+    0.3157894736842105,
+    0.15789473684210525,
+    0.05263157894736842
+  ],
+  "tv_accepted_vs_proposed": 0.2894736842105263,
+  "warning": "One-step selection identity; no training or capability evidence."
+}

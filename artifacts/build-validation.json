@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-28",
+  "evidence_type": "engineering_only_no_research_results",
+  "standard_library_unit_checks": 11,
+  "notebook_default_offline_run": "passed",
+  "generated_question_count": 1536,
+  "source_and_result_export_sha_check": "passed",
+  "random_tiny_cpu_model": {
+    "candidate_count": 8,
+    "generation_save_verifier_audit": "passed",
+    "failed_run_manifest": "passed",
+    "torch": "2.5.1",
+    "transformers": "4.46.3",
+    "pretrained_model": false
+  },
+  "optional_target_transformers": "4.57.6 (not installed or executed in this local check)",
+  "live_colab_gpu_verified": false,
+  "real_qwen_probe_completed": false,
+  "sft_or_self_training_completed": false,
+  "notebook_source_zip_bytes": 24053,
+  "notebook_source_zip_sha256": "17dd2239ef9b76d6bf8cf8b94927dfe9212a92d88eef0ebf4720323e4f51ae8f",
+  "source_manifest": {
+    "code/filtering.py": "81c5c4db9b34b48e15d4b0a0816afe29e9ba924daafc522321872c08fa7019bf",
+    "code/lm_probe.py": "73cb752059451d676a62a9046f00fdf188ad48df7eedd0090816494c12b87cde",
+    "code/test_filtering.py": "01576635f84e8cea7e9cdca1c827591bc1cd09d3b146357c3e6c91525386bbca",
+    "code/test_probe.py": "c5c7284e6fee12c41d01c5b2c6a16129b258ed8e2f1845195d19f3bef3cabb45",
+    "configs/probe.json": "b616626e654c01f4827f887cb608f8df5597ba177b65f17b4fc9e1d906d236e5",
+    "requirements-model.txt": "8bcf7b8403e7444daf37ac371318d70cd8df41ad5eb45b7fe01e28ba4083802b"
+  }
+}
