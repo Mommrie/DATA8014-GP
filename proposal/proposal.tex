@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\title{Does Correctness Filtering Amplify\\Task Imbalance during Self-Training?}
+\author{He Minggao (UID: 3035973373) \qquad Tang Lanrui (UID: 3035973751)\\The University of Hong Kong\\DATA8014, Group 15 --- Direction 4.6c}
+\iclrfinalcopy
+\begin{document}
+\maketitle
+\fancyhead[L]{DATA8014 course project proposal, 2 November 2026}
+\begin{abstract}
+Correct model-generated answers can form an unrepresentative training set. We will study whether correctness filtering changes task exposure and whether repeated learning reinforces these changes. Four programmatically verifiable tasks let us control proposal frequency and input complexity while separating filtering from continued optimization. We compare a frozen model, oracle continuation, unfiltered self-training, pooled correct answers, and task-balanced correct answers under matched update budgets. Existing A100 pilots establish feasibility and reveal sensitivity to optimization strength, but do not establish a benefit from balancing. The planned study measures selection, actual training exposure, and task-wise accuracy separately, and tests whether data accumulation or initial-data replay changes the feedback.
+\end{abstract}
+
+\section{Question and motivation}
+A correctness checker removes wrong answers, but does not guarantee coverage of the tasks that matter. If some task families already have higher acceptance rates, their answers can occupy more of the next training set. This matters for self-improvement systems whose aggregate scores may conceal loss of less represented capabilities. It also connects to the course's question of which task-relevant structure survives repeated learning from compressed experience.
+
+We ask three questions: (1) How does filtering change task composition when task frequency and input complexity are controlled? (2) Does this immediate selection effect produce further exposure imbalance or weaker task performance over successive updates, beyond continued training alone? (3) Can task-balanced sampling, accumulation, or initial-data replay alter this behavior, and at what cost in duplication and supervision?
+
+For a given round, let $q_t$ be task $t$'s candidate share and $a_t$ its acceptance rate. When the accepted pool is nonempty, its task share is
+\begin{equation}
+ p_t=\frac{q_ta_t}{\sum_j q_ja_j}.
+\end{equation}
+This counting identity describes selection, not a new theorem about learning dynamics. Equal acceptance rates preserve proposal proportions; filtering can even reduce deviation from uniformity if initially frequent tasks have lower acceptance. Amplification is therefore an empirical question, not an assumed outcome.
+
+\section{Prior work and positioning}
+\citet{zelikman2022star} bootstrap reasoning by selecting successful rationales and rationalizing failures with the correct answer. We study final-answer generation without that rationalization branch. ReST$^{\mathrm{EM}}$ alternates generation, binary feedback, and fine-tuning \citep{singh2024rest}. Its experimental procedure restarts improvement from the base pretrained model, whereas our main trajectories continue from each arm's previous checkpoint; this distinction can affect drift.
+
+DAST directly identifies insufficient coverage of difficult queries \citep{xue2025dast}. It estimates difficulty from sampled correctness, increases generation for difficult questions, controls response length, and combines generated data with original supervision using SFT or DPO. Thus, easy-example bias and difficulty-aware balancing are established ideas. Our narrower study fixes generation opportunities, varies task-family frequency separately from rule-defined complexity, and records the transition from accepted data to actual sampled exposure. Task balancing is a diagnostic control, not a claimed new algorithm or a reproduction of DAST.
+
+Recursive synthetic training can erode distribution tails \citep{shumailov2024curse}; data accumulation changes this outcome in the settings studied by \citet{gerstgrasser2024accumulate}. These motivate distinct replacement, accumulation, and replay conditions. Their distributional results do not establish that exact-answer filtering necessarily harms rare symbolic tasks. Our intended contribution is a controlled account of when selection changes become capability changes, including null or contradictory results.
+
+\section{Planned approach}
+\paragraph{Tasks and initialization.}
+We use string reversal, alphabetical character sorting, integer addition, and counting occurrences of \texttt{a}. Exact programmatic targets permit auditable correctness checks. Reversal/sorting use lengths 3--4 and 5--7 over six characters; counting uses lengths 5--7 and 10--14; addition uses operands in $[0,99]$ and $[100,9999]$. These are design strata, not assumptions about model difficulty. We measure initial acceptance by stratum.
+
+The backbone is Qwen2.5-0.5B \citep{qwen2024}, with a pinned revision and rank-8 LoRA on query/value projections \citep{hu2022lora}. Each seed starts with balanced SFT on 1,024 questions; all arms within that seed share the resulting checkpoint. We plan three training seeds (15--17), varying adapter initialization and training order on the same data partition. They do not represent independent datasets. Prompt IDs are globally disjoint across seed supervision, later-round candidates, selection, and test. Finite short-string capacity is checked before allocation. The expanded easy-string bank samples uniformly from unused strings, whereas the earlier pilot sampled lengths uniformly; scores across these banks are not directly comparable.
+
+\paragraph{Arms and generation.}
+The five arms are frozen; continued oracle SFT using programmatic truths; unfiltered self-training; pooled correctness-filtered self-training; and task-balanced correct self-training. Oracle uses additional correct supervision and is not information-equivalent to self-training. Unfiltered retains optimization and self-generated targets but changes answer quality; it alone cannot identify a pure composition effect.
+
+We plan four rounds with 512 fresh candidate prompts per round, one greedy answer per prompt, and equal representation of the two difficulty strata within each task. Proposal frequencies are uniform or proportional to $4{:}2{:}1{:}1$. Cyclic rotations of the skew check that frequency is not confounded with task identity. At round one, all arms share the same generated pool for paired audits. Thereafter each trained arm generates from its own previous checkpoint on the same prescribed prompt schedule. We keep this full feedback experiment separate from the existing fixed-pool update diagnostic.
+
+\paragraph{Optimization and retention.}
+The common candidate update setting is 40 AdamW updates per round, learning rate $5\!\times\!10^{-5}$, and effective batch size eight. Optimizer state resets each round; model weights continue. Prompt/padding positions are masked, and loss averages within each answer sequence, including EOS, then across sequences. Update and sequence budgets match across training arms; answer-token totals are measured rather than claimed equal. Balanced sampling draws equally across tasks with replacement and reports unique prompts and repetition. An empty accepted pool or missing task support makes the relevant arm infeasible; it is recorded without silently dropping tasks or substituting truths.
+
+The primary condition uses only the current round. Follow-ups compare deduplicated accumulation of past accepted answers and 25\% replay from initial truth-labeled data, with the same total updates and sequences. We log answer origins and ages. Replay adds reliable supervision; any benefit cannot be attributed solely to retaining self-generated data.
+
+\paragraph{Evaluation and attribution.}
+We reserve 512 balanced selection questions and 512 balanced test questions. Selection supports feasibility and protocol locking; the executable protocol and data are frozen before test decoding. Each completed job reports all prespecified round-wise test curves, without choosing checkpoints or tuning on test. Outcomes include macro, worst-task, and individual-task accuracy, plus accuracy under fixed deployment weights. Rare-task outcomes refer to the two tasks assigned weight one, specified before evaluation. For each round we measure proposed, accepted, sampled, and loss-token shares, total variation between accepted and proposed shares, zero-support events, unique-prompt coverage, and generation/training costs. Paired arm differences, per-seed results, means, and sample standard deviations make uncertainty visible; three seeds cannot justify broad significance claims.
+
+\section{Feasibility, expected findings, and schedule}
+Our archived A100 pilot used one seed, a fixed 128-question candidate pool, and 64 repeatedly viewed selection questions. Of 32 proposals per task, 12 reversal, 14 sorting, 29 addition, and 27 counting answers passed. Correctness filtering therefore changed task composition even with uniform proposals. At the common lower learning rate, one 40-update continuation produced selection macro accuracy of 65.625\% for oracle, 56.25\% unfiltered, 59.375\% pooled, and 60.9375\% balanced, against 62.5\% frozen. Balancing exceeded pooling by only one question and remained below frozen. A higher learning rate degraded even oracle continuation, motivating the optimization control.
+
+The expanded framework completed two rounds on A100 using seed 15, uniform proposals, and current-round retention. On its independent 512-question selection bank, the following scores were independently recomputed from saved predictions. These exploratory selection results preceded protocol locking and test decoding; they are not confirmatory multi-seed estimates.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Two-round selection results & Macro accuracy (\%) & Worst-task accuracy (\%)\\
+\midrule
+Frozen initial checkpoint & 57.42 & 26.56\\
+Oracle continuation & 64.45 & 35.94\\
+Unfiltered self-training & 58.40 & 31.25\\
+Pooled correct & 63.09 & 33.59\\
+Task-balanced correct & 63.09 & 37.50\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equal final macro scores for pooled and balanced arms, despite different worst-task scores, reinforce the need to examine individual tasks and uncertainty. Neither pilot establishes a general benefit from balancing or a persistent amplification effect.
+
+We subsequently froze the executable protocol, question bank, and comparison matrix, and validated a four-round skewed-frequency job with independently initialized seed 16, plus two four-round retention jobs with seed 15. All saved rounds were tested only after each job finished training, and archived predictions and statistics were independently checked. This validates the pipeline, not the planned three-seed comparisons: only 3 of 27 planned jobs are complete. Remaining jobs will retain the frozen settings.
+
+We expect acceptance differences to predict immediate composition changes. The open question is whether this persists in actual exposure and harms less frequent tasks, or whether continued optimization, support loss, and repeated examples better explain the outcome. A useful negative result would show that selection imbalance does not consistently imply capability decline, or that balancing fails despite equal sample exposure. The scope is a small symbolic LM setting; exact final answers do not validate reasoning traces or establish behavior on natural-language reasoning.
+
+By 4 November we will finalize the proposal and demonstrate the audited framework. During 5--15 November we will run the core frequency conditions and three seeds, followed by identity rotations and retention controls during 16--23 November as resources permit. The final week will consolidate uncertainty, failure cases, reproducibility, actual member contributions, and AI-tool disclosure for the 4 December report and presentation. Both members will review the study; completed contributions will be recorded from actual work.
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\end{document}

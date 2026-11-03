@@ -1,0 +1,933 @@
+{
+  "evidence_type": "exploratory_strength_grid_and_common_low_lr_followup",
+  "local_full_archive_verified": true,
+  "archive": {
+    "name": "DATA8014-strength-and-low-lr-A100-20261030.zip",
+    "bytes": 19175394,
+    "sha256": "41df17a85199b67b08d29498c900a9ea898f5a81ec64b60f98ce0fff35dbb6e3"
+  },
+  "oracle_grid": {
+    "status": "complete",
+    "evidence_type": "exploratory_oracle_2x2_diagnostic",
+    "test_viewed": false,
+    "selection_previously_viewed": true,
+    "config": {
+      "seed": 15,
+      "learning_rates": [
+        0.0003,
+        5e-05
+      ],
+      "updates": [
+        10,
+        40
+      ]
+    },
+    "seed_adapter_sha256": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212",
+    "frozen_selection": {
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.1875,
+        "sort": 0.4375,
+        "add": 0.9375,
+        "count": 0.9375
+      },
+      "cell_accuracy": {
+        "add/easy": 1,
+        "add/hard": 0.875,
+        "count/easy": 0.875,
+        "count/hard": 1,
+        "reverse/easy": 0.25,
+        "reverse/hard": 0.125,
+        "sort/easy": 0.625,
+        "sort/hard": 0.25
+      },
+      "macro_accuracy": 0.625,
+      "worst_task_accuracy": 0.1875,
+      "count": 64
+    },
+    "conditions": {
+      "lr3e-04_s10": {
+        "learning_rate": 0.0003,
+        "updates": 10,
+        "new_optimizer_updates": 10,
+        "reused_checkpoint": false,
+        "training": {
+          "optimizer_updates": 10,
+          "effective_batch": 8,
+          "sample_exposure": {
+            "count": 18,
+            "add": 19,
+            "reverse": 21,
+            "sort": 22
+          },
+          "loss_token_exposure": {
+            "count": 36,
+            "add": 89,
+            "reverse": 71,
+            "sort": 71
+          },
+          "unique_training_prompts": 60,
+          "repeat_fraction": 0.25,
+          "loss": [
+            0.02855755714699626,
+            0.916792705655098,
+            1.1992353945970535,
+            0.8524362780153751,
+            0.6917055398225784,
+            0.3977690570463892,
+            0.43421662598848343,
+            0.35442638397216797,
+            0.5481410995125771,
+            0.4585903328843415
+          ],
+          "seconds": 5.237412984999992,
+          "loss_weighting": "mean_per_answer_sequence_including_eos"
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.1875,
+            "sort": 0.4375,
+            "add": 0.9375,
+            "count": 0.4375
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 0.75,
+            "count/hard": 0.125,
+            "reverse/easy": 0.25,
+            "reverse/hard": 0.125,
+            "sort/easy": 0.625,
+            "sort/hard": 0.25
+          },
+          "macro_accuracy": 0.5,
+          "worst_task_accuracy": 0.1875,
+          "count": 64
+        },
+        "candidate_diagnostic": {
+          "split": "train_candidate_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.4375,
+            "sort": 0.53125,
+            "add": 0.9375,
+            "count": 0.5625
+          },
+          "cell_accuracy": {
+            "add/easy": 0.9375,
+            "add/hard": 0.9375,
+            "count/easy": 0.75,
+            "count/hard": 0.375,
+            "reverse/easy": 0.625,
+            "reverse/hard": 0.25,
+            "sort/easy": 0.75,
+            "sort/hard": 0.3125
+          },
+          "macro_accuracy": 0.6171875,
+          "worst_task_accuracy": 0.4375,
+          "count": 128
+        }
+      },
+      "lr3e-04_s40": {
+        "learning_rate": 0.0003,
+        "updates": 40,
+        "new_optimizer_updates": 0,
+        "reused_checkpoint": true,
+        "training": {
+          "optimizer_updates": 40,
+          "effective_batch": 8,
+          "sample_exposure": {
+            "count": 74,
+            "add": 67,
+            "reverse": 83,
+            "sort": 96
+          },
+          "loss_token_exposure": {
+            "count": 148,
+            "add": 294,
+            "reverse": 280,
+            "sort": 315
+          },
+          "unique_training_prompts": 114,
+          "repeat_fraction": 0.64375,
+          "loss": [
+            0.02855755714699626,
+            0.916792705655098,
+            1.1992353945970535,
+            0.8524362780153751,
+            0.6917055398225784,
+            0.3977690570463892,
+            0.43421662598848343,
+            0.35442638397216797,
+            0.5481410995125771,
+            0.4585903328843415,
+            0.45903022959828377,
+            0.3779093657685735,
+            0.6919137576624053,
+            0.3554099556058645,
+            0.5634802803397179,
+            0.7093269228935242,
+            0.9027500562369823,
+            0.6217575231567025,
+            0.45703624561429024,
+            0.20532176457345486,
+            0.3307155987713486,
+            0.2875781354960054,
+            0.42983900755643845,
+            0.43816786259412766,
+            0.2512088380753994,
+            0.2998092481866479,
+            0.2070904467254877,
+            0.3258406278328039,
+            0.3479236960411072,
+            0.43381443060934544,
+            0.36219174787402153,
+            0.333770215511322,
+            0.45282941311597824,
+            0.3252107221633196,
+            0.29817594587802887,
+            0.34523988439468667,
+            0.1648261927330168,
+            0.5646467991173267,
+            0.09098639325020486,
+            0.07780894775589786
+          ],
+          "seconds": 17.862381476999985,
+          "loss_weighting": "mean_per_answer_sequence_including_eos"
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.0625,
+            "sort": 0.375,
+            "add": 0.9375,
+            "count": 0.8125
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 0.75,
+            "count/hard": 0.875,
+            "reverse/easy": 0.125,
+            "reverse/hard": 0,
+            "sort/easy": 0.375,
+            "sort/hard": 0.375
+          },
+          "macro_accuracy": 0.546875,
+          "worst_task_accuracy": 0.0625,
+          "count": 64
+        },
+        "candidate_diagnostic": {
+          "split": "train_candidate_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.78125,
+            "sort": 0.8125,
+            "add": 0.96875,
+            "count": 0.90625
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.9375,
+            "count/easy": 0.875,
+            "count/hard": 0.9375,
+            "reverse/easy": 0.8125,
+            "reverse/hard": 0.75,
+            "sort/easy": 1,
+            "sort/hard": 0.625
+          },
+          "macro_accuracy": 0.8671875,
+          "worst_task_accuracy": 0.78125,
+          "count": 128
+        }
+      },
+      "lr5e-05_s10": {
+        "learning_rate": 5e-05,
+        "updates": 10,
+        "new_optimizer_updates": 10,
+        "reused_checkpoint": false,
+        "training": {
+          "optimizer_updates": 10,
+          "effective_batch": 8,
+          "sample_exposure": {
+            "count": 18,
+            "add": 19,
+            "reverse": 21,
+            "sort": 22
+          },
+          "loss_token_exposure": {
+            "count": 36,
+            "add": 89,
+            "reverse": 71,
+            "sort": 71
+          },
+          "unique_training_prompts": 60,
+          "repeat_fraction": 0.25,
+          "loss": [
+            0.02855755714699626,
+            0.8549836874008179,
+            0.9558665975928307,
+            0.7007941119372845,
+            0.6383007825352252,
+            0.34797780885128304,
+            0.5736257806420326,
+            0.32129131257534027,
+            0.6669706106185913,
+            0.5617883781087585
+          ],
+          "seconds": 4.63761658899989,
+          "loss_weighting": "mean_per_answer_sequence_including_eos"
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.1875,
+            "sort": 0.4375,
+            "add": 0.9375,
+            "count": 0.75
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 0.75,
+            "count/hard": 0.75,
+            "reverse/easy": 0.25,
+            "reverse/hard": 0.125,
+            "sort/easy": 0.625,
+            "sort/hard": 0.25
+          },
+          "macro_accuracy": 0.578125,
+          "worst_task_accuracy": 0.1875,
+          "count": 64
+        },
+        "candidate_diagnostic": {
+          "split": "train_candidate_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.46875,
+            "sort": 0.46875,
+            "add": 0.90625,
+            "count": 0.78125
+          },
+          "cell_accuracy": {
+            "add/easy": 0.875,
+            "add/hard": 0.9375,
+            "count/easy": 0.75,
+            "count/hard": 0.8125,
+            "reverse/easy": 0.6875,
+            "reverse/hard": 0.25,
+            "sort/easy": 0.6875,
+            "sort/hard": 0.25
+          },
+          "macro_accuracy": 0.65625,
+          "worst_task_accuracy": 0.46875,
+          "count": 128
+        }
+      },
+      "lr5e-05_s40": {
+        "learning_rate": 5e-05,
+        "updates": 40,
+        "new_optimizer_updates": 40,
+        "reused_checkpoint": false,
+        "training": {
+          "optimizer_updates": 40,
+          "effective_batch": 8,
+          "sample_exposure": {
+            "count": 74,
+            "add": 67,
+            "reverse": 83,
+            "sort": 96
+          },
+          "loss_token_exposure": {
+            "count": 148,
+            "add": 294,
+            "reverse": 280,
+            "sort": 315
+          },
+          "unique_training_prompts": 114,
+          "repeat_fraction": 0.64375,
+          "loss": [
+            0.02855755714699626,
+            0.8549836874008179,
+            0.9558665975928307,
+            0.7007941119372845,
+            0.6383007825352252,
+            0.34797780885128304,
+            0.5736257806420326,
+            0.32129131257534027,
+            0.6669706106185913,
+            0.5617883781087585,
+            0.635199349373579,
+            0.29187002025901165,
+            0.7158799042354076,
+            0.34091474674642086,
+            0.6091899052262306,
+            0.7327486760914326,
+            1.0515611042610544,
+            0.7585426643490791,
+            0.4281662036664784,
+            0.3725126013159752,
+            0.4141060759939137,
+            0.33429669198812917,
+            0.5256521552801132,
+            0.8752123117446899,
+            0.29253508895635605,
+            0.5679930113255978,
+            0.36820749193429947,
+            0.6588149796443759,
+            0.48238131776452065,
+            0.24465368874371052,
+            0.4269347507506609,
+            0.24919700250029564,
+            0.6875606924295425,
+            0.8353295996785164,
+            0.47794584929943085,
+            0.5024771915050223,
+            0.3483608096721582,
+            0.8276671767234802,
+            0.25679873150147614,
+            0.11041382944836187
+          ],
+          "seconds": 17.79351028500014,
+          "loss_weighting": "mean_per_answer_sequence_including_eos"
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.25,
+            "sort": 0.4375,
+            "add": 0.9375,
+            "count": 1
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 1,
+            "count/hard": 1,
+            "reverse/easy": 0.25,
+            "reverse/hard": 0.25,
+            "sort/easy": 0.5,
+            "sort/hard": 0.375
+          },
+          "macro_accuracy": 0.65625,
+          "worst_task_accuracy": 0.25,
+          "count": 64
+        },
+        "candidate_diagnostic": {
+          "split": "train_candidate_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.4375,
+            "sort": 0.625,
+            "add": 0.96875,
+            "count": 0.9375
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.9375,
+            "count/easy": 1,
+            "count/hard": 0.875,
+            "reverse/easy": 0.625,
+            "reverse/hard": 0.25,
+            "sort/easy": 0.875,
+            "sort/hard": 0.375
+          },
+          "macro_accuracy": 0.7421875,
+          "worst_task_accuracy": 0.4375,
+          "count": 128
+        }
+      }
+    },
+    "protocol": "Same oracle prompts/answers; 80-sample schedule is prefix of 320. Cached high-LR40 reused; no per-arm tuning.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda": "13.0",
+    "wall_seconds": 127.69478372100002
+  },
+  "low_lr_run": {
+    "status": "complete",
+    "evidence_type": "fixed_pool_one_round_short_domain",
+    "test_viewed": false,
+    "selection_previously_viewed": true,
+    "seed_adapter_sha256": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212",
+    "config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "expanded_seed_per_cell": 128,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_diagnostic_per_cell": 4,
+      "extra_bank_per_cell": 128,
+      "extra_bank_seed": 801416,
+      "minimum_accepted_per_task": 4,
+      "calibration_steps": 480,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 5e-05,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32,
+      "short_string_lengths": {
+        "easy": [
+          3,
+          4
+        ],
+        "hard": [
+          5,
+          7
+        ]
+      },
+      "short_string_seed": 801417,
+      "conditions": [
+        [
+          "short_strings",
+          "expanded_seed"
+        ]
+      ],
+      "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated."
+    },
+    "seed_sft_learning_rate": 0.0003,
+    "learning_rate_overridden": true,
+    "update_steps": 40,
+    "metrics": {
+      "frozen": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.1875,
+          "sort": 0.4375,
+          "add": 0.9375,
+          "count": 0.9375
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.875,
+          "count/hard": 1,
+          "reverse/easy": 0.25,
+          "reverse/hard": 0.125,
+          "sort/easy": 0.625,
+          "sort/hard": 0.25
+        },
+        "macro_accuracy": 0.625,
+        "worst_task_accuracy": 0.1875,
+        "count": 64
+      },
+      "oracle": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.25,
+          "sort": 0.4375,
+          "add": 0.9375,
+          "count": 1
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 1,
+          "count/hard": 1,
+          "reverse/easy": 0.25,
+          "reverse/hard": 0.25,
+          "sort/easy": 0.5,
+          "sort/hard": 0.375
+        },
+        "macro_accuracy": 0.65625,
+        "worst_task_accuracy": 0.25,
+        "count": 64
+      },
+      "unfiltered": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.125,
+          "sort": 0.375,
+          "add": 0.9375,
+          "count": 0.8125
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.75,
+          "count/hard": 0.875,
+          "reverse/easy": 0.125,
+          "reverse/hard": 0.125,
+          "sort/easy": 0.625,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.5625,
+        "worst_task_accuracy": 0.125,
+        "count": 64
+      },
+      "pooled_correct": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.1875,
+          "sort": 0.3125,
+          "add": 0.9375,
+          "count": 0.9375
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.875,
+          "count/hard": 1,
+          "reverse/easy": 0.125,
+          "reverse/hard": 0.25,
+          "sort/easy": 0.5,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.59375,
+        "worst_task_accuracy": 0.1875,
+        "count": 64
+      },
+      "balanced_correct": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.1875,
+          "sort": 0.375,
+          "add": 0.9375,
+          "count": 0.9375
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.875,
+          "count/hard": 1,
+          "reverse/easy": 0.125,
+          "reverse/hard": 0.25,
+          "sort/easy": 0.625,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.609375,
+        "worst_task_accuracy": 0.1875,
+        "count": 64
+      }
+    },
+    "budget_note": "Same seed adapter and candidate pool; updates/batch matched, actual token totals logged.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda": "13.0",
+    "training": {
+      "oracle": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "count": 74,
+          "add": 67,
+          "reverse": 83,
+          "sort": 96
+        },
+        "loss_token_exposure": {
+          "count": 148,
+          "add": 294,
+          "reverse": 280,
+          "sort": 315
+        },
+        "unique_training_prompts": 114,
+        "repeat_fraction": 0.64375,
+        "loss": [
+          0.02855755714699626,
+          0.8549836874008179,
+          0.9558665975928307,
+          0.7007941119372845,
+          0.6383007825352252,
+          0.34797780885128304,
+          0.5736257806420326,
+          0.32129131257534027,
+          0.6669706106185913,
+          0.5617883781087585,
+          0.635199349373579,
+          0.29187002025901165,
+          0.7158799042354076,
+          0.34091474674642086,
+          0.6091899052262306,
+          0.7327486760914326,
+          1.0515611042610544,
+          0.7585426643490791,
+          0.4281662036664784,
+          0.3725126013159752,
+          0.4141060759939137,
+          0.33429669198812917,
+          0.5256521552801132,
+          0.8752123117446899,
+          0.29253508895635605,
+          0.5679930113255978,
+          0.36820749193429947,
+          0.6588149796443759,
+          0.48238131776452065,
+          0.24465368874371052,
+          0.4269347507506609,
+          0.24919700250029564,
+          0.6875606924295425,
+          0.8353295996785164,
+          0.47794584929943085,
+          0.5024771915050223,
+          0.3483608096721582,
+          0.8276671767234802,
+          0.25679873150147614,
+          0.11041382944836187
+        ],
+        "seconds": 17.95916500300018,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "unfiltered": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "count": 74,
+          "add": 67,
+          "reverse": 83,
+          "sort": 96
+        },
+        "loss_token_exposure": {
+          "count": 148,
+          "add": 294,
+          "reverse": 279,
+          "sort": 306
+        },
+        "unique_training_prompts": 114,
+        "repeat_fraction": 0.64375,
+        "loss": [
+          0.02855755714699626,
+          0.2891636937856674,
+          0.5162151241675019,
+          0.5140960663557053,
+          0.19821596355177462,
+          0.07987069949740544,
+          0.11290879547595978,
+          0.2503778077661991,
+          0.2737809857353568,
+          0.10062855953583494,
+          0.2753062415868044,
+          0.12344218075122626,
+          0.5802721710924743,
+          0.29045551642775536,
+          0.19163640961050987,
+          0.8445671070367098,
+          0.7939806567005689,
+          0.7501304876059294,
+          0.1397563758364413,
+          0.12492328323423862,
+          0.15967415430714027,
+          0.07135485393519048,
+          0.23631710559129715,
+          0.22300243377685547,
+          0.23320356756448746,
+          0.37833376601338387,
+          0.15645347349345684,
+          0.18457301942362392,
+          0.11106682475656271,
+          0.06355588883161545,
+          0.10923548098071478,
+          0.18874641135334969,
+          0.27329879999160767,
+          0.7796154725365341,
+          0.22012094501405954,
+          0.10472272538572724,
+          0.10119248552814497,
+          0.33889754489064217,
+          0.12508947006426752,
+          0.16451716781790537
+        ],
+        "seconds": 17.820137406999947,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "pooled_correct": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "add": 99,
+          "reverse": 65,
+          "count": 110,
+          "sort": 46
+        },
+        "loss_token_exposure": {
+          "add": 439,
+          "reverse": 183,
+          "count": 220,
+          "sort": 127
+        },
+        "unique_training_prompts": 81,
+        "repeat_fraction": 0.746875,
+        "loss": [
+          0.07288877930295712,
+          0.0491729014320299,
+          0.04357099535991438,
+          0.7468956243246794,
+          0.0689629134722054,
+          0.018605076475068927,
+          0.14330279071327823,
+          0.08317218557931483,
+          0.058247795699571725,
+          0.07858931892224064,
+          0.07571785377149354,
+          0.024326996095624054,
+          0.08552433099248447,
+          0.13113932870328426,
+          0.12863689323421568,
+          0.12537382984010037,
+          0.061555269307973504,
+          0.09733141632250408,
+          0.11674565202520171,
+          0.04283080214099755,
+          0.752424000762403,
+          0.06495855952380225,
+          0.029965657216962427,
+          0.060351580614224076,
+          0.7355877906084061,
+          0.010526352170927566,
+          0.015717857459094375,
+          0.00773174744631433,
+          0.04123925550811691,
+          0.046290635131299496,
+          0.05986983150614833,
+          0.04700770442764224,
+          0.6408364027738571,
+          0.6599352405601167,
+          0.055028530837262224,
+          0.015590269206199991,
+          0.02039836551011831,
+          0.004712769655725424,
+          0.042371819727122784,
+          0.013812005265208427
+        ],
+        "seconds": 18.599415357999987,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "balanced_correct": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "sort": 80,
+          "add": 80,
+          "count": 80,
+          "reverse": 80
+        },
+        "loss_token_exposure": {
+          "sort": 224,
+          "add": 348,
+          "count": 160,
+          "reverse": 222
+        },
+        "unique_training_prompts": 77,
+        "repeat_fraction": 0.759375,
+        "loss": [
+          0.13939482532441616,
+          0.6480677838626434,
+          0.1394819039851427,
+          0.12830931456119288,
+          0.07913687825202942,
+          0.1427300542154626,
+          0.12987943459302187,
+          0.11242934108940972,
+          0.25525444746017456,
+          0.1116217328235507,
+          0.12273177202496299,
+          0.16663121519377455,
+          0.05338387152642099,
+          0.08062365185384124,
+          0.25467605888843536,
+          0.24145035818219185,
+          0.2005820283666253,
+          0.051154876593500376,
+          0.0543625796399283,
+          0.006690234615234658,
+          0.03126316494308412,
+          0.13015869185619522,
+          0.12850545812398195,
+          0.033039868576452136,
+          0.07482061550524577,
+          0.0718671940267086,
+          0.033947372576221824,
+          0.046054927122895606,
+          0.07141996353675495,
+          0.061652368400245905,
+          0.06647590547800064,
+          0.11553095141425729,
+          0.06403970427345484,
+          0.15098166433017468,
+          0.06403632686215133,
+          0.03210181673057377,
+          0.0668764365836978,
+          0.6140774720406625,
+          0.024029388401686447,
+          0.17294269886861002
+        ],
+        "seconds": 18.533621996999955,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      }
+    },
+    "peak_allocated_bytes": {
+      "oracle": 2277177856,
+      "unfiltered": 2276588032,
+      "pooled_correct": 2276588032,
+      "balanced_correct": 2276588032
+    },
+    "wall_seconds": 125.32870918200024
+  },
+  "remote_verification": {
+    "archive_result_files": {
+      "outer": 39,
+      "oracle_inner": 62
+    },
+    "low_lr_adapter_sha256": {
+      "oracle": "7db3c047c34c299dabf4116702cd147a700a7fd5085255393f842d394e542be8",
+      "unfiltered": "49f36d203845adcdbd451b6eb0577600b7c451abb1f8af61554b10b60e06edcf",
+      "pooled_correct": "6f715556ad2fb063a8a0b5bc4651cf2ba69d7e08b513a506eb11ab7a3f177477",
+      "balanced_correct": "09423df844673823e7bcf41a75fd9c6e130621242e0c6434f0a3e45b7c0f13b5"
+    },
+    "oracle_weights_reproduced": true,
+    "grid_nested_schedules": true,
+    "exposure_identical_to_high_lr": {
+      "oracle": true,
+      "unfiltered": true,
+      "pooled_correct": true,
+      "balanced_correct": true
+    },
+    "candidate_pool_subsets": {
+      "lr3e-04_s10": {
+        "seen": {
+          "unique_prompts": 60,
+          "correct": 39
+        },
+        "not_sampled": {
+          "unique_prompts": 68,
+          "correct": 40
+        }
+      },
+      "lr3e-04_s40": {
+        "seen": {
+          "unique_prompts": 114,
+          "correct": 100
+        },
+        "not_sampled": {
+          "unique_prompts": 14,
+          "correct": 11
+        }
+      },
+      "lr5e-05_s10": {
+        "seen": {
+          "unique_prompts": 60,
+          "correct": 42
+        },
+        "not_sampled": {
+          "unique_prompts": 68,
+          "correct": 42
+        }
+      },
+      "lr5e-05_s40": {
+        "seen": {
+          "unique_prompts": 114,
+          "correct": 84
+        },
+        "not_sampled": {
+          "unique_prompts": 14,
+          "correct": 11
+        }
+      }
+    },
+    "test_viewed": false
+  }
+}

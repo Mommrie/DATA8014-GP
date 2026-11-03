@@ -10,3 +10,4 @@ outputs/
 *.pt
 *.safetensors
 *.zip
+/_handoff.md

@@ -1,0 +1,19 @@
+{
+  "protocol_version": "expanded-selection-20261102-v2",
+  "easy_string_sampling": "uniform_unused_strings_not_uniform_lengths; differs from pilot",
+  "training_seeds": [15, 16, 17],
+  "data_seed": 8014151102,
+  "rounds": 4,
+  "bank_per_round_cell": 128,
+  "holdout_per_cell": 64,
+  "candidates_per_round": 512,
+  "frequency_weights": [[1, 1, 1, 1], [4, 2, 1, 1], [1, 4, 2, 1], [1, 1, 4, 2], [2, 1, 1, 4]],
+  "learning_rate": 0.00005,
+  "update_steps": 40,
+  "generation_batch": 16,
+  "decoding": "greedy_k1_left_padding",
+  "optimizer_policy": "fresh_AdamW_each_round",
+  "evaluation_policy": "selection_only_test_reserved_not_decoded",
+  "retention_options": ["current", "cumulative", "replay"],
+  "replay_fraction": 0.25
+}

@@ -1,5 +1,17 @@
 # 4.6c 相关工作起点
 
+## 2026-11-02 proposal 方法核对
+
+正式稿使用以下已读方法部分；不沿用“仅摘要”的旧状态，但也不声称复现其结果。
+
+- [STaR §3](https://arxiv.org/html/2203.14465v2)：成功rationale筛选外，还有给正确答案后生成rationale的分支；本项目无rationalization，不称完整复现。
+- [ReST-EM §3](https://arxiv.org/html/2312.06585v4)：实验Improve步骤从base pretrained模型重新微调，并非总延续上一轮权重。我们的主线延续各arm前一轮，optimizer重置；两者必须区分。
+- [DAST §2—3](https://arxiv.org/html/2503.09029v1)：采样正确率估难度、困难题增加生成预算、长度控制、原监督数据合并、SFT/DPO及validation停止。说明“容易题偏置”已有近邻工作；本项目固定候选机会、分开控制任务频率和规则难度，重加权只作诊断。
+- [Gerstgrasser等 §2—3](https://arxiv.org/html/2404.01413v2)：替换与积累的实验和线性模型分析是retention背景，不直接证明正确性筛选下稀有任务受保护。
+- [Shumailov等](https://arxiv.org/abs/2305.17493v3)：尾部分布丢失的递归训练背景；未将其广泛结论等同本项目的精确答案、多任务过滤机制。
+
+正文另引用[Qwen2.5报告](https://arxiv.org/abs/2412.15115)和[LoRA](https://arxiv.org/abs/2106.09685)说明模型/适配器。HSIR未完成方法核对，暂不写进正式proposal。完整参考信息见[参考文献](../proposal/references.bib)，最终稿见[proposal](../proposal/proposal.pdf)。
+
 核查日期：2026-10-28。下列链接均为作者、会议或论文原始来源；这里只建立定位，不声称已经完成课程要求的充分文献调查。没有引用论文中的具体增益数字作为本项目结果。
 
 | 工作 / 核对层级 | 已确认的关联 | 对本项目的影响 |

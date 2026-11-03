@@ -1,0 +1,529 @@
+{
+  "verified": true,
+  "test_viewed": false,
+  "seed": 15,
+  "rounds": 2,
+  "frozen": {
+    "split": "selection",
+    "task_accuracy": {
+      "reverse": 0.265625,
+      "sort": 0.3671875,
+      "add": 0.9140625,
+      "count": 0.75
+    },
+    "cell_accuracy": {
+      "reverse/easy": 0.375,
+      "reverse/hard": 0.15625,
+      "sort/easy": 0.546875,
+      "sort/hard": 0.1875,
+      "add/easy": 0.984375,
+      "add/hard": 0.84375,
+      "count/easy": 0.890625,
+      "count/hard": 0.609375
+    },
+    "macro_accuracy": 0.57421875,
+    "worst_task_accuracy": 0.265625,
+    "count": 512
+  },
+  "trajectories": {
+    "oracle": [
+      {
+        "round": 1,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.359375,
+            "sort": 0.5,
+            "add": 0.90625,
+            "count": 0.75
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.484375,
+            "reverse/hard": 0.234375,
+            "sort/easy": 0.703125,
+            "sort/hard": 0.296875,
+            "add/easy": 0.984375,
+            "add/hard": 0.828125,
+            "count/easy": 0.96875,
+            "count/hard": 0.53125
+          },
+          "macro_accuracy": 0.62890625,
+          "worst_task_accuracy": 0.359375,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 34,
+          "sort": 53,
+          "add": 118,
+          "count": 113
+        },
+        "task_tv": 0.22641509433962262,
+        "sample_exposure": {
+          "reverse": 81,
+          "add": 85,
+          "count": 78,
+          "sort": 76
+        },
+        "loss_token_exposure": {
+          "reverse": 255,
+          "add": 372,
+          "count": 156,
+          "sort": 257
+        },
+        "unique_training_prompts": 245,
+        "repeat_fraction": 0.234375
+      },
+      {
+        "round": 2,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.359375,
+            "sort": 0.4609375,
+            "add": 0.9453125,
+            "count": 0.8125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.515625,
+            "reverse/hard": 0.203125,
+            "sort/easy": 0.703125,
+            "sort/hard": 0.21875,
+            "add/easy": 0.984375,
+            "add/hard": 0.90625,
+            "count/easy": 0.921875,
+            "count/hard": 0.703125
+          },
+          "macro_accuracy": 0.64453125,
+          "worst_task_accuracy": 0.359375,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 46,
+          "sort": 61,
+          "add": 118,
+          "count": 102
+        },
+        "task_tv": 0.172782874617737,
+        "sample_exposure": {
+          "reverse": 81,
+          "sort": 84,
+          "count": 71,
+          "add": 84
+        },
+        "loss_token_exposure": {
+          "reverse": 265,
+          "sort": 275,
+          "count": 142,
+          "add": 390
+        },
+        "unique_training_prompts": 239,
+        "repeat_fraction": 0.25312500000000004
+      }
+    ],
+    "unfiltered": [
+      {
+        "round": 1,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.296875,
+            "sort": 0.3984375,
+            "add": 0.90625,
+            "count": 0.7734375
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.4375,
+            "reverse/hard": 0.15625,
+            "sort/easy": 0.59375,
+            "sort/hard": 0.203125,
+            "add/easy": 0.984375,
+            "add/hard": 0.828125,
+            "count/easy": 0.890625,
+            "count/hard": 0.65625
+          },
+          "macro_accuracy": 0.59375,
+          "worst_task_accuracy": 0.296875,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 34,
+          "sort": 53,
+          "add": 118,
+          "count": 113
+        },
+        "task_tv": 0.22641509433962262,
+        "sample_exposure": {
+          "reverse": 81,
+          "add": 85,
+          "count": 78,
+          "sort": 76
+        },
+        "loss_token_exposure": {
+          "reverse": 252,
+          "add": 372,
+          "count": 156,
+          "sort": 247
+        },
+        "unique_training_prompts": 245,
+        "repeat_fraction": 0.234375
+      },
+      {
+        "round": 2,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.3125,
+            "sort": 0.359375,
+            "add": 0.8828125,
+            "count": 0.78125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.46875,
+            "reverse/hard": 0.15625,
+            "sort/easy": 0.53125,
+            "sort/hard": 0.1875,
+            "add/easy": 0.984375,
+            "add/hard": 0.78125,
+            "count/easy": 0.890625,
+            "count/hard": 0.671875
+          },
+          "macro_accuracy": 0.583984375,
+          "worst_task_accuracy": 0.3125,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 41,
+          "sort": 49,
+          "add": 117,
+          "count": 105
+        },
+        "task_tv": 0.21153846153846156,
+        "sample_exposure": {
+          "reverse": 81,
+          "sort": 84,
+          "count": 71,
+          "add": 84
+        },
+        "loss_token_exposure": {
+          "reverse": 256,
+          "sort": 267,
+          "count": 142,
+          "add": 390
+        },
+        "unique_training_prompts": 239,
+        "repeat_fraction": 0.25312500000000004
+      }
+    ],
+    "pooled_correct": [
+      {
+        "round": 1,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.3125,
+            "sort": 0.4609375,
+            "add": 0.921875,
+            "count": 0.828125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.46875,
+            "reverse/hard": 0.15625,
+            "sort/easy": 0.6875,
+            "sort/hard": 0.234375,
+            "add/easy": 0.984375,
+            "add/hard": 0.859375,
+            "count/easy": 0.9375,
+            "count/hard": 0.71875
+          },
+          "macro_accuracy": 0.630859375,
+          "worst_task_accuracy": 0.3125,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 34,
+          "sort": 53,
+          "add": 118,
+          "count": 113
+        },
+        "task_tv": 0.22641509433962262,
+        "sample_exposure": {
+          "sort": 39,
+          "add": 112,
+          "count": 129,
+          "reverse": 40
+        },
+        "loss_token_exposure": {
+          "sort": 117,
+          "add": 485,
+          "count": 258,
+          "reverse": 120
+        },
+        "unique_training_prompts": 201,
+        "repeat_fraction": 0.37187499999999996
+      },
+      {
+        "round": 2,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.3359375,
+            "sort": 0.46875,
+            "add": 0.9375,
+            "count": 0.78125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.5,
+            "reverse/hard": 0.171875,
+            "sort/easy": 0.71875,
+            "sort/hard": 0.21875,
+            "add/easy": 0.984375,
+            "add/hard": 0.890625,
+            "count/easy": 0.90625,
+            "count/hard": 0.65625
+          },
+          "macro_accuracy": 0.630859375,
+          "worst_task_accuracy": 0.3359375,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 39,
+          "sort": 61,
+          "add": 122,
+          "count": 112
+        },
+        "task_tv": 0.20059880239520955,
+        "sample_exposure": {
+          "sort": 58,
+          "count": 91,
+          "reverse": 47,
+          "add": 124
+        },
+        "loss_token_exposure": {
+          "sort": 178,
+          "count": 182,
+          "reverse": 137,
+          "add": 566
+        },
+        "unique_training_prompts": 210,
+        "repeat_fraction": 0.34375
+      }
+    ],
+    "balanced_correct": [
+      {
+        "round": 1,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.3046875,
+            "sort": 0.421875,
+            "add": 0.9140625,
+            "count": 0.8203125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.46875,
+            "reverse/hard": 0.140625,
+            "sort/easy": 0.625,
+            "sort/hard": 0.21875,
+            "add/easy": 0.984375,
+            "add/hard": 0.84375,
+            "count/easy": 0.9375,
+            "count/hard": 0.703125
+          },
+          "macro_accuracy": 0.615234375,
+          "worst_task_accuracy": 0.3046875,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 34,
+          "sort": 53,
+          "add": 118,
+          "count": 113
+        },
+        "task_tv": 0.22641509433962262,
+        "sample_exposure": {
+          "reverse": 80,
+          "count": 80,
+          "add": 80,
+          "sort": 80
+        },
+        "loss_token_exposure": {
+          "reverse": 237,
+          "count": 160,
+          "add": 351,
+          "sort": 238
+        },
+        "unique_training_prompts": 193,
+        "repeat_fraction": 0.396875
+      },
+      {
+        "round": 2,
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.375,
+            "sort": 0.4140625,
+            "add": 0.9140625,
+            "count": 0.8203125
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.5625,
+            "reverse/hard": 0.1875,
+            "sort/easy": 0.65625,
+            "sort/hard": 0.171875,
+            "add/easy": 0.984375,
+            "add/hard": 0.84375,
+            "count/easy": 0.9375,
+            "count/hard": 0.703125
+          },
+          "macro_accuracy": 0.630859375,
+          "worst_task_accuracy": 0.375,
+          "count": 512
+        },
+        "accepted_by_task": {
+          "reverse": 37,
+          "sort": 53,
+          "add": 115,
+          "count": 113
+        },
+        "task_tv": 0.21698113207547168,
+        "sample_exposure": {
+          "reverse": 80,
+          "add": 80,
+          "sort": 80,
+          "count": 80
+        },
+        "loss_token_exposure": {
+          "reverse": 232,
+          "add": 350,
+          "sort": 239,
+          "count": 160
+        },
+        "unique_training_prompts": 185,
+        "repeat_fraction": 0.421875
+      }
+    ]
+  },
+  "adapter_sha256": {
+    "oracle/1": "a3ca5da60a284db734907f7171319e803e2683102be3a985049bc3a109734645",
+    "oracle/2": "f257a965cdc697f1645a2685318fbd426d1cfdeb80a8466419dbd1063453b540",
+    "unfiltered/1": "22fbb42809d50e28b7f27d5f8efb8d9d7e34519e19f7a97f6139dd2d88db2eae",
+    "unfiltered/2": "934b83f8e8f2369597b712a0dddfa07fd2c1f192299814bf5b5642461f235bbe",
+    "pooled_correct/1": "c74294fab1e9f1a4573ca4fa0094f299253abab7f368c72f7a33743f28e3c7f7",
+    "pooled_correct/2": "cac7bd9b05e11fa736857077aa9332d42e7d7e70a971e0f3b221399dbaf8aca2",
+    "balanced_correct/1": "82f649d30af71700fa1aa20824c0adf18dc377d43c7cafc5e92b7b5274870c50",
+    "balanced_correct/2": "7587ae20f5b941133ec28b82f035b1ac8a984376e17071af94e2cba333d92d56"
+  },
+  "config": {
+    "model_name": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "seed": 15,
+    "seed_per_cell": 32,
+    "expanded_seed_per_cell": 128,
+    "candidate_per_cell": 16,
+    "selection_per_cell": 8,
+    "seed_diagnostic_per_cell": 4,
+    "extra_bank_per_cell": 128,
+    "extra_bank_seed": 801416,
+    "minimum_accepted_per_task": 4,
+    "calibration_steps": 480,
+    "micro_batch": 2,
+    "gradient_accumulation": 4,
+    "learning_rate": 5e-05,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "max_sequence_tokens": 160,
+    "max_new_tokens": 32,
+    "short_string_lengths": {
+      "easy": [
+        3,
+        4
+      ],
+      "hard": [
+        5,
+        7
+      ]
+    },
+    "short_string_seed": 801417,
+    "conditions": [
+      [
+        "short_strings",
+        "expanded_seed"
+      ]
+    ],
+    "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated.",
+    "protocol_version": "expanded-selection-20261102-v2",
+    "easy_string_sampling": "uniform_unused_strings_not_uniform_lengths; differs from pilot",
+    "training_seeds": [
+      15,
+      16,
+      17
+    ],
+    "data_seed": 8014151102,
+    "rounds": 4,
+    "bank_per_round_cell": 128,
+    "holdout_per_cell": 64,
+    "candidates_per_round": 512,
+    "frequency_weights": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        4,
+        2
+      ],
+      [
+        2,
+        1,
+        1,
+        4
+      ]
+    ],
+    "update_steps": 40,
+    "generation_batch": 16,
+    "decoding": "greedy_k1_left_padding",
+    "optimizer_policy": "fresh_AdamW_each_round",
+    "evaluation_policy": "selection_only_test_reserved_not_decoded",
+    "retention_options": [
+      "current",
+      "cumulative",
+      "replay"
+    ],
+    "replay_fraction": 0.25
+  },
+  "wall_seconds": 229.8702237980001,
+  "checks": [
+    "all evaluation IDs selection-only",
+    "old/new ID disjointness",
+    "same initial candidate predictions",
+    "round-specific candidate IDs",
+    "audit recomputation",
+    "exact retention and sampling schedules",
+    "actual sample/token exposure",
+    "selection recomputation",
+    "distinct saved adapter hashes"
+  ],
+  "local_full_archive_verified": true,
+  "archive": {
+    "name": "DATA8014-multiround-A100-20261102.zip",
+    "bytes": 17031126,
+    "sha256": "e3732087c21c98f1bc095538c5cbfe2c498a3eb39d9a31fad9f6113e453fc58a",
+    "result_files": 94
+  }
+}

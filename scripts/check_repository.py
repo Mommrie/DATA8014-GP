@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 
 from build_notebook import build
+from build_multiround_notebook import build_multi
+from build_study_notebook import build_study
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +56,12 @@ def check():
     notebook = ROOT / "notebooks/quickstart.zh-CN.ipynb"
     if not notebook.exists() or json.loads(notebook.read_text(encoding="utf-8")) != build():
         errors.append("Notebook snapshot differs from source")
+    multi = ROOT / 'notebooks/multiround.zh-CN.ipynb'
+    if not multi.exists() or json.loads(multi.read_text(encoding='utf-8')) != build_multi():
+        errors.append('Multi-round notebook snapshot differs from source')
+    study = ROOT / 'notebooks/study.zh-CN.ipynb'
+    if not study.exists() or json.loads(study.read_text(encoding='utf-8')) != build_study():
+        errors.append('Study notebook snapshot differs from source')
     result = {"checked_files": count, "errors": errors}
     print(json.dumps(result, indent=2))
     return not errors

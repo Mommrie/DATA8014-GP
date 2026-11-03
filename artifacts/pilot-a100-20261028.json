@@ -1,0 +1,366 @@
+{
+  "evidence_type": "verified_one_round_selection_pilot",
+  "archive_sha256": "a72374ba902f60d8946ab181c398cc9a8366a7a62c64f3a6587afa5a4e4ea4fb",
+  "source_sha256": "4b47b44928d164b74b7d09d493c2b9e4653930879df9070d16d8c5c49b86fa4a",
+  "verified_result_files": 39,
+  "run": {
+    "status": "complete",
+    "evidence_type": "one_round_selection_pilot",
+    "config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_steps": 120,
+      "update_steps": 40,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0003,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32
+    },
+    "test_viewed": false,
+    "questions_sha256": "72ea32656f8815d6eba3a760fa7c518fb7638287e298a507efc44dc1b280ca9a",
+    "budget_note": "Updates/batch matched; answer-token totals measured, not forced equal.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "resolved_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "trainable_parameters": 540672,
+    "peak_allocated_bytes": 2432830976,
+    "wall_seconds": 218.26788783999996
+  },
+  "selection_metrics": {
+    "cold": {
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.0,
+        "sort": 0.0,
+        "add": 0.9375,
+        "count": 0.1875
+      },
+      "cell_accuracy": {
+        "reverse/easy": 0.0,
+        "reverse/hard": 0.0,
+        "sort/easy": 0.0,
+        "sort/hard": 0.0,
+        "add/easy": 1.0,
+        "add/hard": 0.875,
+        "count/easy": 0.25,
+        "count/hard": 0.125
+      },
+      "macro_accuracy": 0.28125,
+      "worst_task_accuracy": 0.0,
+      "count": 64
+    },
+    "frozen_seed": {
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.0625,
+        "sort": 0.0,
+        "add": 1.0,
+        "count": 0.5
+      },
+      "cell_accuracy": {
+        "reverse/easy": 0.125,
+        "reverse/hard": 0.0,
+        "sort/easy": 0.0,
+        "sort/hard": 0.0,
+        "add/easy": 1.0,
+        "add/hard": 1.0,
+        "count/easy": 0.625,
+        "count/hard": 0.375
+      },
+      "macro_accuracy": 0.390625,
+      "worst_task_accuracy": 0.0,
+      "count": 64
+    },
+    "oracle": {
+      "status": "complete",
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.0,
+        "sort": 0.0,
+        "add": 0.9375,
+        "count": 0.4375
+      },
+      "cell_accuracy": {
+        "reverse/easy": 0.0,
+        "reverse/hard": 0.0,
+        "sort/easy": 0.0,
+        "sort/hard": 0.0,
+        "add/easy": 1.0,
+        "add/hard": 0.875,
+        "count/easy": 0.375,
+        "count/hard": 0.5
+      },
+      "macro_accuracy": 0.34375,
+      "worst_task_accuracy": 0.0,
+      "count": 64
+    },
+    "unfiltered": {
+      "status": "complete",
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.0625,
+        "sort": 0.1875,
+        "add": 0.9375,
+        "count": 0.5625
+      },
+      "cell_accuracy": {
+        "reverse/easy": 0.125,
+        "reverse/hard": 0.0,
+        "sort/easy": 0.375,
+        "sort/hard": 0.0,
+        "add/easy": 0.875,
+        "add/hard": 1.0,
+        "count/easy": 0.5,
+        "count/hard": 0.625
+      },
+      "macro_accuracy": 0.4375,
+      "worst_task_accuracy": 0.0625,
+      "count": 64
+    },
+    "pooled_correct": {
+      "status": "complete",
+      "split": "selection",
+      "task_accuracy": {
+        "reverse": 0.0,
+        "sort": 0.0,
+        "add": 1.0,
+        "count": 0.5
+      },
+      "cell_accuracy": {
+        "reverse/easy": 0.0,
+        "reverse/hard": 0.0,
+        "sort/easy": 0.0,
+        "sort/hard": 0.0,
+        "add/easy": 1.0,
+        "add/hard": 1.0,
+        "count/easy": 0.5,
+        "count/hard": 0.5
+      },
+      "macro_accuracy": 0.375,
+      "worst_task_accuracy": 0.0,
+      "count": 64
+    },
+    "balanced_correct": {
+      "status": "infeasible",
+      "reason": "zero_acceptance_tasks:reverse"
+    }
+  },
+  "candidate_audit": {
+    "evidence_type": "candidate_audit_not_training_exposure",
+    "groups": [
+      {
+        "arm": "seed_pool",
+        "seed": 15,
+        "round": 0,
+        "generated": 128,
+        "accepted": 40,
+        "status": "accepted_pool",
+        "tv_cells_accepted_vs_proposed": 0.55,
+        "tv_tasks_accepted_vs_proposed": 0.5,
+        "cells": [
+          {
+            "task": "reverse",
+            "difficulty": "easy",
+            "generated": 16,
+            "accepted": 0,
+            "acceptance_rate": 0.0,
+            "proposed_share": 0.125,
+            "accepted_share": 0.0,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 0,
+            "question_coverage": 0.0
+          },
+          {
+            "task": "reverse",
+            "difficulty": "hard",
+            "generated": 16,
+            "accepted": 0,
+            "acceptance_rate": 0.0,
+            "proposed_share": 0.125,
+            "accepted_share": 0.0,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 0,
+            "question_coverage": 0.0
+          },
+          {
+            "task": "sort",
+            "difficulty": "easy",
+            "generated": 16,
+            "accepted": 1,
+            "acceptance_rate": 0.0625,
+            "proposed_share": 0.125,
+            "accepted_share": 0.025,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 1,
+            "question_coverage": 0.0625
+          },
+          {
+            "task": "sort",
+            "difficulty": "hard",
+            "generated": 16,
+            "accepted": 0,
+            "acceptance_rate": 0.0,
+            "proposed_share": 0.125,
+            "accepted_share": 0.0,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 0,
+            "question_coverage": 0.0
+          },
+          {
+            "task": "add",
+            "difficulty": "easy",
+            "generated": 16,
+            "accepted": 16,
+            "acceptance_rate": 1.0,
+            "proposed_share": 0.125,
+            "accepted_share": 0.4,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 16,
+            "question_coverage": 1.0
+          },
+          {
+            "task": "add",
+            "difficulty": "hard",
+            "generated": 16,
+            "accepted": 14,
+            "acceptance_rate": 0.875,
+            "proposed_share": 0.125,
+            "accepted_share": 0.35,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 14,
+            "question_coverage": 0.875
+          },
+          {
+            "task": "count",
+            "difficulty": "easy",
+            "generated": 16,
+            "accepted": 7,
+            "acceptance_rate": 0.4375,
+            "proposed_share": 0.125,
+            "accepted_share": 0.175,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 7,
+            "question_coverage": 0.4375
+          },
+          {
+            "task": "count",
+            "difficulty": "hard",
+            "generated": 16,
+            "accepted": 2,
+            "acceptance_rate": 0.125,
+            "proposed_share": 0.125,
+            "accepted_share": 0.05,
+            "unique_proposed_prompts": 16,
+            "unique_accepted_prompts": 2,
+            "question_coverage": 0.125
+          }
+        ]
+      }
+    ],
+    "candidate_count": 128
+  },
+  "training": {
+    "seed_sft": {
+      "optimizer_updates": 120,
+      "effective_batch": 8,
+      "sample_exposure": {
+        "add": 240,
+        "sort": 240,
+        "reverse": 240,
+        "count": 240
+      },
+      "loss_token_exposure": {
+        "add": 1065,
+        "sort": 1178,
+        "reverse": 1271,
+        "count": 480
+      },
+      "unique_training_prompts": 249,
+      "repeat_fraction": 0.740625,
+      "seconds": 56.536111337999955,
+      "loss_weighting": "mean_per_answer_sequence_including_eos"
+    },
+    "oracle": {
+      "optimizer_updates": 40,
+      "effective_batch": 8,
+      "sample_exposure": {
+        "sort": 74,
+        "reverse": 67,
+        "add": 83,
+        "count": 96
+      },
+      "loss_token_exposure": {
+        "sort": 343,
+        "reverse": 346,
+        "add": 380,
+        "count": 192
+      },
+      "unique_training_prompts": 114,
+      "repeat_fraction": 0.64375,
+      "seconds": 19.339366197999993,
+      "loss_weighting": "mean_per_answer_sequence_including_eos"
+    },
+    "unfiltered": {
+      "optimizer_updates": 40,
+      "effective_batch": 8,
+      "sample_exposure": {
+        "sort": 74,
+        "reverse": 67,
+        "add": 83,
+        "count": 96
+      },
+      "loss_token_exposure": {
+        "sort": 443,
+        "reverse": 366,
+        "add": 380,
+        "count": 192
+      },
+      "unique_training_prompts": 114,
+      "repeat_fraction": 0.64375,
+      "seconds": 19.321526582999923,
+      "loss_weighting": "mean_per_answer_sequence_including_eos"
+    },
+    "pooled_correct": {
+      "optimizer_updates": 40,
+      "effective_batch": 8,
+      "sample_exposure": {
+        "add": 244,
+        "sort": 8,
+        "count": 68
+      },
+      "loss_token_exposure": {
+        "add": 1095,
+        "sort": 24,
+        "count": 136
+      },
+      "unique_training_prompts": 40,
+      "repeat_fraction": 0.875,
+      "seconds": 19.31019242100001,
+      "loss_weighting": "mean_per_answer_sequence_including_eos"
+    }
+  },
+  "adapter_sha256": {
+    "seed_sft": "80bb13e269ef302c9590b0e1e5631e312c5035dc8fd4e79426d0549eb1d21a04",
+    "oracle": "810a03e1f8911ca12d2f63389fcd318478dc6bedac4c6cfc488b5256f43c6e11",
+    "unfiltered": "a7dcccc13ccdb47ef385b846dd444c2417b19adc66cc3cc537bfcf2fc027a802",
+    "pooled_correct": "ebbca2fce6773b5af117a5741ca725d34c38c6cfc0a59ab155afe627ff7d3285"
+  },
+  "independent_checks": [
+    "archive/source/result hashes",
+    "split disjointness",
+    "candidate audit recomputed (floating tolerance 1e-12)",
+    "all selection metrics recomputed",
+    "exposure counts/tokens recomputed",
+    "four distinct adapter weight files"
+  ]
+}

@@ -1,6 +1,18 @@
 # Does Correctness Filtering Amplify Task Imbalance during Self-Training?
 
+**11-02续轮**：[完整Study框架与验收](artifacts/STUDY-20261102.md)完成3项四轮验证，test已在协议锁后解码并完整归档；31项检查及报告重算通过。当前[英文proposal](proposal/proposal.pdf)已同步这一事实，仍为3页正文+1页refs；研究矩阵仅3/27项完成，不能称完整三seed研究。下方“test未查看”等段落按其历史阶段理解。
+
+**2026-11-02正式稿已完成**：[英文ICLR PDF](proposal/proposal.pdf)、[LaTeX及说明](proposal/README.md)，正文3页+参考文献1页；Guidelines §5五项已覆盖，列名Minggao He与Lanrui Tang，尚未提交。下文是历史中文设计工作稿；最新执行状态以本段、[多轮协议](docs/MULTIROUND.md)和[两轮报告](artifacts/MULTIROUND-20261102.md)为准。A100两轮、独立selection512题完成，pooled/balanced最终macro同为63.09%，不宣称balanced普遍有效。三seed、偏斜频率、retention实跑及确认test入口仍待完成。
+
 DATA8014 · Group 15 · Direction 4.6c · 工作稿，2026-10-28
+
+**10-30训练强度补充**：Oracle-only 2×2诊断后，四arm统一5e-5/40步复跑；macro Oracle65.625%、unfiltered56.25%、pooled59.375%、balanced60.9375%，frozen62.5%，pooled/balanced的reverse均保持3/16。见 [记录](artifacts/STRENGTH-20261030.md)。这是已反复查看selection上的探索，不是独立确认；balanced只比pooled多对1/64，不能声称平衡有效。下一阶段扩大独立数据/训练seeds并冻结公共设置，不做逐arm调参；test仍未查看。
+
+**2026-10-30同池诊断更新**：短域checkpoint恢复并完成四arm各40 updates，frozen macro62.5%，oracle54.6875%、unfiltered53.125%、pooled57.8125%、balanced48.4375%；pooled与balanced的reverse均0/16。见 [完整记录](artifacts/PAIRED-20261030.md)。四组均未提高初始macro，不能把下降全部归因于筛选，也不支持平衡必然有效；先排查继续训练强度和候选多样性，再锁定正式多轮。仍只有selection、单seed/单轮，test未查看。
+
+**初始化校准更新**：原长度更多steps/题目仍未解决reverse；较短字符串域（3–4 / 5–7）有每任务12/14/29/27个通过候选，达到预设最低4个门槛。见 [校准记录](artifacts/CALIBRATION-20261028.md)。这是探索性新长度域，不直接比较新旧macro；正式任务难度、频率和多轮协议仍待锁定，test未查看。
+
+**实测更新（2026-10-28）**：已完成并核验首轮A100 selection pilot，见 [记录](artifacts/PILOT-20261028.md)。40/128候选通过，其中加法占75%、reverse零接受；balanced correct不可满足。Seed macro39.0625%，pooled37.5%，仅64道selection题、一个seed一轮，不支持多轮退化结论。以下正式设计仍待校准后冻结。
 
 [项目入口](README.md) · [相关工作](docs/LITERATURE.md) · [工具与数据协议](code/README.md)
 
@@ -82,7 +94,7 @@ HKU proposal 与 presentation：**11-04**；final report 与 presentation：**12
 - 报告相对初始 checkpoint 的 rare-task 变化，以及同 seed 的 arm 间差值；“rare”按预先定义的候选频率，不事后挑掉分最多的任务。
 - 三 seeds 的均值与样本 SD，必要时给按题目聚类的区间；同一题多个候选不当独立重复。只有四个任务时不夸大显著性或跨任务泛化。
 
-预期产物：当轮组成变化表、多轮接受率/曝光曲线、macro/worst/rare-task 能力曲线、保留策略对照与成本表。**截至本次仅有工具检查和解析示例，没有这些真实模型结果。**
+预期产物：当轮组成变化表、多轮接受率/曝光曲线、macro/worst/rare-task 能力曲线、保留策略对照与成本表。**当前已有首轮真实pilot的组成、selection和曝光记录，尚无多轮曲线、rare身份轮换或保留策略结果。**
 
 ## 6. 与旧方向的关系
 
@@ -112,11 +124,14 @@ HKU proposal 与 presentation：**11-04**；final report 与 presentation：**12
 - [x] 提供确定性符号任务生成、split 检查和最终答案 verifier。
 - [x] 提供候选接受率/份额/题目 coverage 统计与解析机制示例。
 - [x] 建立独立共享仓库、中文运行/扩展说明与默认离线的 Colab 源码快照入口。
+- [x] 搭建一轮 Colab pilot：seed/candidate 隔离、序列等权 loss、同 seed adapter 四 arm 分叉、selection 与曝光日志；16项标准库及随机微型 CPU 训练检查通过。真实 LoRA/Qwen GPU 尚未运行；本轮只对齐 updates/batch，token 总数单独报告。
 - [ ] 精读近邻论文方法与实验，完善充分相关工作调查；目前阅读层级见 LITERATURE。
-- [ ] 确定模型 revision、LoRA/序列等权 loss 实现和环境；训练 4.6c 初始 SFT。
+- [x] 确定模型 revision、LoRA/序列等权 loss 实现和环境；训练 4.6c 初始 SFT。
 - [ ] 实跑初始评估与一轮 pilot，确认难度/频率与预算后冻结主协议。
-- [ ] 实现并核验多轮训练、曝光日志、pool retention 与 arm 间预算对齐。
+- [x] 首轮A100 pilot、归档与独立统计核验完成；balanced因零接受不可满足。
+- [ ] 校准弱任务初始能力后再冻结难度/频率与预算；上条完整pilot目标尚未满足，不将一次工程跑通记作正式方案锁定。
+- [x] 实现多轮训练、曝光日志、三种retention与更新/样本预算对齐；current两轮GPU已核验，其他retention尚待GPU实跑，token总量不强行对齐。
 - [ ] 正式跑主对照与多 seed；解析示例不能替代此项。
-- [ ] 完成 ICLR 2027 正式 proposal、成员列名审阅和短展示。
+- [x] 完成ICLR2027英文proposal PDF，列名两位成员；待组员审阅，短展示另做。
 - [ ] 按实际分工记录贡献；完成 final report、代码交付与展示。
 - [ ] 记录 proposal/final 的实际提交信息；不登录或代为提交课程平台。

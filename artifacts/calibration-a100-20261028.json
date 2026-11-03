@@ -1,0 +1,293 @@
+{
+  "evidence_type": "colab_displayed_calibration_metadata",
+  "local_full_archive_verified": true,
+  "combined_archive": {
+    "name": "DATA8014-calibration-all-A100-20261028.zip",
+    "bytes": 7087611,
+    "sha256": "b2d5a1a171046ea5d6b6bd5d1223c4f888e4290290e6cd0d92b98bee4fdd1725"
+  },
+  "raw_run": {
+    "status": "complete",
+    "evidence_type": "exploratory_seed_calibration",
+    "test_viewed": false,
+    "selection_previously_viewed": true,
+    "config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "expanded_seed_per_cell": 128,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_diagnostic_per_cell": 4,
+      "extra_bank_per_cell": 128,
+      "extra_bank_seed": 801416,
+      "minimum_accepted_per_task": 4,
+      "calibration_steps": 480,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0003,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32
+    },
+    "questions_sha256": "72ea32656f8815d6eba3a760fa7c518fb7638287e298a507efc44dc1b280ca9a",
+    "conditions": {
+      "more_steps": {
+        "seed_diagnostic": {
+          "split": "train_seed_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.875,
+            "sort": 0.875,
+            "add": 1,
+            "count": 0.875
+          },
+          "cell_accuracy": {
+            "reverse/easy": 1,
+            "reverse/hard": 0.75,
+            "sort/easy": 1,
+            "sort/hard": 0.75,
+            "add/easy": 1,
+            "add/hard": 1,
+            "count/easy": 0.75,
+            "count/hard": 1
+          },
+          "macro_accuracy": 0.90625,
+          "worst_task_accuracy": 0.875,
+          "count": 32
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0,
+            "sort": 0.0625,
+            "add": 0.8125,
+            "count": 0.5
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0,
+            "reverse/hard": 0,
+            "sort/easy": 0.125,
+            "sort/hard": 0,
+            "add/easy": 1,
+            "add/hard": 0.625,
+            "count/easy": 0.625,
+            "count/hard": 0.375
+          },
+          "macro_accuracy": 0.34375,
+          "worst_task_accuracy": 0,
+          "count": 64
+        },
+        "readiness": {
+          "accepted_by_task": {
+            "reverse": 1,
+            "sort": 1,
+            "add": 32,
+            "count": 11
+          },
+          "minimum_required_per_task": 4,
+          "candidate_pool_floor_met": false,
+          "warning": "Pool floor alone does not freeze difficulty or prove generalization."
+        },
+        "seed_question_count": 256,
+        "peak_allocated_bytes": 2276588032
+      },
+      "more_data": {
+        "seed_diagnostic": {
+          "split": "train_seed_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.375,
+            "sort": 0.25,
+            "add": 1,
+            "count": 0.625
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.75,
+            "reverse/hard": 0,
+            "sort/easy": 0.5,
+            "sort/hard": 0,
+            "add/easy": 1,
+            "add/hard": 1,
+            "count/easy": 0.75,
+            "count/hard": 0.5
+          },
+          "macro_accuracy": 0.5625,
+          "worst_task_accuracy": 0.25,
+          "count": 32
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0,
+            "sort": 0.125,
+            "add": 0.9375,
+            "count": 0.75
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0,
+            "reverse/hard": 0,
+            "sort/easy": 0.125,
+            "sort/hard": 0.125,
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 0.75,
+            "count/hard": 0.75
+          },
+          "macro_accuracy": 0.453125,
+          "worst_task_accuracy": 0,
+          "count": 64
+        },
+        "readiness": {
+          "accepted_by_task": {
+            "reverse": 2,
+            "sort": 4,
+            "add": 31,
+            "count": 18
+          },
+          "minimum_required_per_task": 4,
+          "candidate_pool_floor_met": false,
+          "warning": "Pool floor alone does not freeze difficulty or prove generalization."
+        },
+        "seed_question_count": 1024,
+        "peak_allocated_bytes": 2277898752
+      }
+    },
+    "budget_note": "Two 480-update conditions, same model/LoRA/loss/holdout/candidate pool; supervision coverage differs.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "resolved_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "current_condition": "more_data",
+    "wall_seconds": 539.3373111190001
+  },
+  "short_run": {
+    "status": "complete",
+    "evidence_type": "exploratory_seed_calibration",
+    "test_viewed": false,
+    "selection_previously_viewed": true,
+    "config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "expanded_seed_per_cell": 128,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_diagnostic_per_cell": 4,
+      "extra_bank_per_cell": 128,
+      "extra_bank_seed": 801416,
+      "minimum_accepted_per_task": 4,
+      "calibration_steps": 480,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0003,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32,
+      "short_string_lengths": {
+        "easy": [
+          3,
+          4
+        ],
+        "hard": [
+          5,
+          7
+        ]
+      },
+      "short_string_seed": 801417,
+      "conditions": [
+        [
+          "short_strings",
+          "expanded_seed"
+        ]
+      ],
+      "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated."
+    },
+    "questions_sha256": "72ea32656f8815d6eba3a760fa7c518fb7638287e298a507efc44dc1b280ca9a",
+    "conditions": {
+      "short_strings": {
+        "seed_diagnostic": {
+          "split": "train_seed_diagnostic",
+          "task_accuracy": {
+            "reverse": 0.5,
+            "sort": 0.125,
+            "add": 0.875,
+            "count": 0.875
+          },
+          "cell_accuracy": {
+            "reverse/easy": 0.75,
+            "reverse/hard": 0.25,
+            "sort/easy": 0,
+            "sort/hard": 0.25,
+            "add/easy": 1,
+            "add/hard": 0.75,
+            "count/easy": 0.75,
+            "count/hard": 1
+          },
+          "macro_accuracy": 0.59375,
+          "worst_task_accuracy": 0.125,
+          "count": 32
+        },
+        "selection": {
+          "split": "selection",
+          "task_accuracy": {
+            "reverse": 0.1875,
+            "sort": 0.4375,
+            "add": 0.9375,
+            "count": 0.9375
+          },
+          "cell_accuracy": {
+            "add/easy": 1,
+            "add/hard": 0.875,
+            "count/easy": 0.875,
+            "count/hard": 1,
+            "reverse/easy": 0.25,
+            "reverse/hard": 0.125,
+            "sort/easy": 0.625,
+            "sort/hard": 0.25
+          },
+          "macro_accuracy": 0.625,
+          "worst_task_accuracy": 0.1875,
+          "count": 64
+        },
+        "readiness": {
+          "accepted_by_task": {
+            "reverse": 12,
+            "sort": 14,
+            "add": 29,
+            "count": 27
+          },
+          "minimum_required_per_task": 4,
+          "candidate_pool_floor_met": true,
+          "warning": "Pool floor alone does not freeze difficulty or prove generalization."
+        },
+        "seed_question_count": 1024,
+        "peak_allocated_bytes": 2276588032
+      }
+    },
+    "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "cuda": "13.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "resolved_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "current_condition": "short_strings",
+    "wall_seconds": 266.4249355089996
+  },
+  "local_verification": {
+    "verified": true,
+    "outer_result_files": 22,
+    "inner_result_files": 34,
+    "adapter_sha256": {
+      "more_steps": "43a050d98792bc7cd042111175949c59547422d7dfffa6f288f72ff7a24c2f75",
+      "more_data": "6ebcf45a32b32a925a278d6f66236d2834db77493cf29853db6cb8a2b2f6d782",
+      "short_strings": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212"
+    }
+  },
+  "local_verification_date": "2026-10-29"
+}

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def source_package():
     files = sorted([p for folder in ("code", "configs") for p in (ROOT / folder).iterdir()
                     if p.suffix in (".py", ".json")]) + [ROOT / "requirements-model.txt"]
+    files.append(ROOT / "requirements-pilot.txt")
     output = io.BytesIO()
     manifest = {}
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
@@ -63,7 +64,17 @@ print('Source snapshot verified:', SOURCE_SHA256)
 RUN_DIR = ROOT / 'outputs' / (datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:6])
 RUN_DIR.mkdir(parents=True, exist_ok=False)
 def command(*args):
-    subprocess.run([sys.executable, *map(str, args)], cwd=ROOT, check=True)
+    cmd = [sys.executable, '-u', *map(str, args)]
+    with (RUN_DIR / 'console.log').open('a', encoding='utf-8') as log:
+        process = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for line in process.stdout:
+            print(line, end='', flush=True)
+            log.write(line)
+            log.flush()
+        returncode = process.wait()
+    if returncode:
+        raise subprocess.CalledProcessError(returncode, cmd)
 command('-m', 'unittest', 'discover', '-s', 'code', '-p', 'test_*.py')
 command('code/filtering.py', 'generate', '--output', RUN_DIR / 'questions.jsonl', '--per-cell', 64)
 command('code/filtering.py', 'illustrate', '--output', RUN_DIR / 'mechanism.json')
@@ -76,6 +87,16 @@ if RUN_MODEL_PROBE:
     command('code/lm_probe.py', '--questions', RUN_DIR / 'questions.jsonl', '--config', 'configs/probe.json', '--output', RUN_DIR / 'probe')
 else:
     print('Offline checks only. No model download or GPU probe started.')
+'''
+    pilot = '''RUN_PILOT = False
+if RUN_PILOT:
+    command('-m', 'pip', 'install', '-r', 'requirements-pilot.txt')
+    import importlib.metadata
+    for package, expected in [('transformers', '4.57.6'), ('peft', '0.17.1')]:
+        assert importlib.metadata.version(package) == expected
+    command('code/pilot.py', '--questions', RUN_DIR / 'questions.jsonl', '--config', 'configs/pilot.json', '--output', RUN_DIR / 'pilot')
+else:
+    print('Pilot not started. Select GPU and set RUN_PILOT=True to train.')
 '''
     export = '''files = sorted(p for p in RUN_DIR.rglob('*') if p.is_file())
 result_hashes = {}
@@ -104,7 +125,9 @@ else:
         ("code", offline),
         ("markdown", "## 2. 可选冻结模型 probe\n\n先在 Colab 选择 GPU，再将 RUN_MODEL_PROBE 改为 True。会安装可选依赖并下载固定版本 Qwen2.5-0.5B，只生成 64 个 train 候选，不更新参数。当前尚未做实际 Colab GPU 验证；这不是 seed SFT 或多轮训练。"),
         ("code", probe),
-        ("markdown", "## 3. 导出\n\nZIP 包含本次结果、源码快照与 SHA 清单。确认下载或另存 Drive 后再结束 runtime。失败 probe 的 run.json 会标记 failed；不要当作完整研究结果。"),
+        ("markdown", "## 3. 一轮 GPU pilot\n\n选择 T4 或更高 GPU，将 RUN_PILOT=True 后运行本节。冷启动评估 → 平衡 seed LoRA SFT（120 updates）→ 初始评估与128个候选 → 四个单轮训练对照（各40 updates）。全部只评估 selection，test 不查看。任务零接受时 balanced arm 会标记不可满足。记录样本/answer token曝光；更新数相同不代表token成本完全相同。预计耗时需首次GPU实测，无预先承诺。运行过程中定期打印进度；中断后也执行导出单元保存已有文件。不要同时开启冻结 probe，除非确实需要额外cold-start诊断。"),
+        ("code", pilot),
+        ("markdown", "## 4. 导出\n\nZIP 包含本次结果、LoRA adapter、源码快照与 SHA 清单。确认下载或另存 Drive 后再结束 runtime。失败 run.json 会标记 failed；不要当作完整研究结果。Colab 断连不会自动恢复训练，重新运行须从第1节建立新运行目录。"),
         ("code", export),
     ]
     cells = []

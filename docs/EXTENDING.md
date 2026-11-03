@@ -14,6 +14,8 @@
 
 ## 实现训练的下一步
 
+`code/pilot.py` 已实现下列单轮流程，已在Colab A100验证。先根据首轮结果校准弱任务初始能力，再加偏斜频率、多轮与历史保留。当前回答序列等权、记录实际 token 曝光，只匹配 updates/batch，未强行匹配 token 总数。
+
 1. 在 train 内隔离初始 seed SFT 与后续候选池，保存 ID；固定 heldout。
 2. 实现真正按回答计算的 loss，决定序列等权或 token 等权并记录，mask 掉 prompt。
 3. 同 seed 的各 arm 从同一个初始 checkpoint 分叉。更新预算、候选成本和实际训练曝光分开记。

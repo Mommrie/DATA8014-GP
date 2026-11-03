@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-03",
+  "body_pages": 3,
+  "reference_pages": 1,
+  "all_pages_visually_reviewed": true,
+  "compile_exit_code": 0,
+  "undefined_citations": false,
+  "members_identified": true,
+  "guidelines_section_5_covered": true,
+  "submitted": false,
+  "pdf_sha256": "74bf69071ffdceeb4b28d0ab13a314517282a151357003d4a76c6defa341dc9c",
+  "source_sha256": {
+    "iclr2027_conference.bst": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5",
+    "iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+    "proposal.tex": "6eb7df21942255c36a6693554701e60e24a6ae173ecf1412c794b869d7e2d70b",
+    "references.bib": "df33d9cbd2657e6f33b84077deba16ed826ff115cc3c269533b170a22f54a97c"
+  },
+  "study_status_updated": true,
+  "completed_study_jobs": 3,
+  "planned_study_jobs": 27,
+  "authors_surname_first": true,
+  "uids_verified": true,
+  "body_and_references_unchanged": true,
+  "compiler": "Tectonic 0.17.0 Windows MSVC (local)"
+}

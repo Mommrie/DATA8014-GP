@@ -1,0 +1,456 @@
+{
+  "evidence_type": "colab_readback_and_independent_remote_verification",
+  "local_full_archive_verified": true,
+  "archive": {
+    "name": "DATA8014-paired-four-arms-A100-20261030.zip",
+    "bytes": 10775220,
+    "sha256": "5cec0ec1a05abde8adb2fcc317fdb0846b4a97259bb61fdaf926e22ed5ed59cb"
+  },
+  "verification": {
+    "result_files": 55,
+    "source_sha256": "089c7d25036518e6e9367cd6e9204973dbbac8fe760551a9f1103f71368dc66e",
+    "adapter_sha256": {
+      "oracle": "2858ee9960d88673107023b818c76defed00515bb920cdd6467977d322845745",
+      "unfiltered": "dba8f59cf08b293d5716c363bfe280a4881d890b4c6f98b00909a880780c024c",
+      "pooled_correct": "f1ac052d6f5a44e026d701371b59978444c444ed7c25180d2618a270d4dcc2dd",
+      "balanced_correct": "4c9d9b2062cddef7b2d851bd64b3903869a34a0107f7aa1d2a9f4b8bd1f0f889"
+    },
+    "frozen_reproduced": true,
+    "oracle_unfiltered_same_schedule": true,
+    "balanced_exposure_per_task": 80,
+    "test_viewed": false
+  },
+  "run": {
+    "status": "complete",
+    "evidence_type": "fixed_pool_one_round_short_domain",
+    "test_viewed": false,
+    "selection_previously_viewed": true,
+    "seed_adapter_sha256": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212",
+    "config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "expanded_seed_per_cell": 128,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_diagnostic_per_cell": 4,
+      "extra_bank_per_cell": 128,
+      "extra_bank_seed": 801416,
+      "minimum_accepted_per_task": 4,
+      "calibration_steps": 480,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0003,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32,
+      "short_string_lengths": {
+        "easy": [
+          3,
+          4
+        ],
+        "hard": [
+          5,
+          7
+        ]
+      },
+      "short_string_seed": 801417,
+      "conditions": [
+        [
+          "short_strings",
+          "expanded_seed"
+        ]
+      ],
+      "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated."
+    },
+    "update_steps": 40,
+    "metrics": {
+      "frozen": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.1875,
+          "sort": 0.4375,
+          "add": 0.9375,
+          "count": 0.9375
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.875,
+          "count/hard": 1,
+          "reverse/easy": 0.25,
+          "reverse/hard": 0.125,
+          "sort/easy": 0.625,
+          "sort/hard": 0.25
+        },
+        "macro_accuracy": 0.625,
+        "worst_task_accuracy": 0.1875,
+        "count": 64
+      },
+      "oracle": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.0625,
+          "sort": 0.375,
+          "add": 0.9375,
+          "count": 0.8125
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.75,
+          "count/hard": 0.875,
+          "reverse/easy": 0.125,
+          "reverse/hard": 0,
+          "sort/easy": 0.375,
+          "sort/hard": 0.375
+        },
+        "macro_accuracy": 0.546875,
+        "worst_task_accuracy": 0.0625,
+        "count": 64
+      },
+      "unfiltered": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0.25,
+          "sort": 0.375,
+          "add": 0.875,
+          "count": 0.625
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.75,
+          "count/easy": 0.375,
+          "count/hard": 0.875,
+          "reverse/easy": 0.25,
+          "reverse/hard": 0.25,
+          "sort/easy": 0.625,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.53125,
+        "worst_task_accuracy": 0.25,
+        "count": 64
+      },
+      "pooled_correct": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0,
+          "sort": 0.375,
+          "add": 0.9375,
+          "count": 1
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 1,
+          "count/hard": 1,
+          "reverse/easy": 0,
+          "reverse/hard": 0,
+          "sort/easy": 0.625,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.578125,
+        "worst_task_accuracy": 0,
+        "count": 64
+      },
+      "balanced_correct": {
+        "split": "selection",
+        "task_accuracy": {
+          "reverse": 0,
+          "sort": 0.1875,
+          "add": 0.9375,
+          "count": 0.8125
+        },
+        "cell_accuracy": {
+          "add/easy": 1,
+          "add/hard": 0.875,
+          "count/easy": 0.75,
+          "count/hard": 0.875,
+          "reverse/easy": 0,
+          "reverse/hard": 0,
+          "sort/easy": 0.25,
+          "sort/hard": 0.125
+        },
+        "macro_accuracy": 0.484375,
+        "worst_task_accuracy": 0,
+        "count": 64
+      }
+    },
+    "budget_note": "Same seed adapter and candidate pool; updates/batch matched, actual token totals logged.",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6",
+    "peft": "0.17.1",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda": "13.0",
+    "training": {
+      "oracle": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "count": 74,
+          "add": 67,
+          "reverse": 83,
+          "sort": 96
+        },
+        "loss_token_exposure": {
+          "count": 148,
+          "add": 294,
+          "reverse": 280,
+          "sort": 315
+        },
+        "unique_training_prompts": 114,
+        "repeat_fraction": 0.64375,
+        "loss": [
+          0.02855755714699626,
+          0.916792705655098,
+          1.1992353945970535,
+          0.8524362780153751,
+          0.6917055398225784,
+          0.3977690570463892,
+          0.43421662598848343,
+          0.35442638397216797,
+          0.5481410995125771,
+          0.4585903328843415,
+          0.45903022959828377,
+          0.3779093657685735,
+          0.6919137576624053,
+          0.3554099556058645,
+          0.5634802803397179,
+          0.7093269228935242,
+          0.9027500562369823,
+          0.6217575231567025,
+          0.45703624561429024,
+          0.20532176457345486,
+          0.3307155987713486,
+          0.2875781354960054,
+          0.42983900755643845,
+          0.43816786259412766,
+          0.2512088380753994,
+          0.2998092481866479,
+          0.2070904467254877,
+          0.3258406278328039,
+          0.3479236960411072,
+          0.43381443060934544,
+          0.36219174787402153,
+          0.333770215511322,
+          0.45282941311597824,
+          0.3252107221633196,
+          0.29817594587802887,
+          0.34523988439468667,
+          0.1648261927330168,
+          0.5646467991173267,
+          0.09098639325020486,
+          0.07780894775589786
+        ],
+        "seconds": 17.862381476999985,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "unfiltered": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "count": 74,
+          "add": 67,
+          "reverse": 83,
+          "sort": 96
+        },
+        "loss_token_exposure": {
+          "count": 148,
+          "add": 294,
+          "reverse": 279,
+          "sort": 306
+        },
+        "unique_training_prompts": 114,
+        "repeat_fraction": 0.64375,
+        "loss": [
+          0.02855755714699626,
+          0.37430188059806824,
+          0.8256521672010422,
+          0.6416716799139977,
+          0.2404672261327505,
+          0.0970919006067561,
+          0.20315208658576012,
+          0.27254335582256317,
+          0.5872628353536129,
+          0.08396629395429045,
+          0.28729042410850525,
+          0.26870569209722817,
+          0.583445930011294,
+          0.2999651161953807,
+          0.1725310944020748,
+          0.7288594469428062,
+          0.48633254620654043,
+          0.5703080329112709,
+          0.16334580210968852,
+          0.12288535200059414,
+          0.2058608967345208,
+          0.055818344044382684,
+          0.17650260590016842,
+          0.24657168425619602,
+          0.2540007340721786,
+          0.06350115050736349,
+          0.0679440014064312,
+          0.1879335769408499,
+          0.13280049269087613,
+          0.07137327827513218,
+          0.14669666948611848,
+          0.44856043765321374,
+          0.15240960754454136,
+          0.272685416508466,
+          0.24336994704208337,
+          0.4045578815330373,
+          0.045262946472576004,
+          0.29927761387079954,
+          0.4864021074026823,
+          0.46368966667182576
+        ],
+        "seconds": 17.628358595999998,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "pooled_correct": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "add": 99,
+          "reverse": 65,
+          "count": 110,
+          "sort": 46
+        },
+        "loss_token_exposure": {
+          "add": 439,
+          "reverse": 183,
+          "count": 220,
+          "sort": 127
+        },
+        "unique_training_prompts": 81,
+        "repeat_fraction": 0.746875,
+        "loss": [
+          0.07288877930295712,
+          0.04888385476260737,
+          0.0530542595370207,
+          1.346460361033678,
+          0.0660161878913641,
+          0.024348096427274868,
+          0.21608574672336545,
+          0.12370437676668189,
+          0.0832277787469593,
+          0.06308457838895265,
+          0.04691321370682999,
+          0.008134032168783278,
+          0.05376632238039747,
+          0.05502137425355613,
+          0.2869209027339821,
+          0.27106686029583216,
+          0.05274624491858049,
+          0.3292364292633465,
+          0.11998885962862005,
+          0.04270681756315753,
+          1.1643940431531519,
+          0.04248932655900717,
+          0.009065973123142612,
+          0.027341195906046778,
+          0.8423880448099226,
+          0.0015180215696091182,
+          0.03579510193230817,
+          0.0027878690307261422,
+          0.005997792518428469,
+          0.06795440382848028,
+          0.056921894130027795,
+          0.025793894853691768,
+          0.5318320423830301,
+          0.7392485696229869,
+          0.013020522624628939,
+          0.0020808538358778605,
+          0.005060008785221726,
+          0.11197590439360283,
+          0.02495388884562999,
+          0.0007692288390899193
+        ],
+        "seconds": 17.84729215499999,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      },
+      "balanced_correct": {
+        "optimizer_updates": 40,
+        "effective_batch": 8,
+        "sample_exposure": {
+          "sort": 80,
+          "add": 80,
+          "count": 80,
+          "reverse": 80
+        },
+        "loss_token_exposure": {
+          "sort": 224,
+          "add": 348,
+          "count": 160,
+          "reverse": 222
+        },
+        "unique_training_prompts": 77,
+        "repeat_fraction": 0.759375,
+        "loss": [
+          0.13939482532441616,
+          0.6970973962106655,
+          0.17249485105276108,
+          0.13179651227255818,
+          0.04046549228951335,
+          0.21734119605866908,
+          0.06360954302363098,
+          0.1396413150941953,
+          0.724957512691617,
+          0.20326044003013521,
+          0.45624201725695457,
+          0.1517754616579623,
+          0.01675605710988748,
+          0.04650291319308053,
+          0.24927848763763905,
+          0.24124226300045848,
+          0.24498533341102302,
+          0.03580904332920909,
+          0.22532145117293112,
+          0.01194360331101052,
+          0.04094590892782435,
+          0.04981882497668266,
+          0.6493958877399564,
+          0.027712334795069182,
+          0.1624967128938124,
+          0.06240168050862849,
+          0.03905159933492541,
+          0.0235345364708337,
+          0.04516221082303673,
+          0.05095948668895289,
+          0.027404652792029083,
+          0.18926437944173813,
+          0.015359157929196954,
+          0.149960269453004,
+          0.0429023798765229,
+          0.12268044985830784,
+          0.031068543670699,
+          0.38668063773366157,
+          0.021924940680037253,
+          0.3563565730182745
+        ],
+        "seconds": 17.762259350000022,
+        "loss_weighting": "mean_per_answer_sequence_including_eos"
+      }
+    },
+    "peak_allocated_bytes": {
+      "oracle": 2277177856,
+      "unfiltered": 2276588032,
+      "pooled_correct": 2276588032,
+      "balanced_correct": 2276588032
+    },
+    "wall_seconds": 136.91859293899995
+  },
+  "local_verification": {
+    "verified": true,
+    "result_files": 55,
+    "adapter_sha256": {
+      "oracle": "2858ee9960d88673107023b818c76defed00515bb920cdd6467977d322845745",
+      "unfiltered": "dba8f59cf08b293d5716c363bfe280a4881d890b4c6f98b00909a880780c024c",
+      "pooled_correct": "f1ac052d6f5a44e026d701371b59978444c444ed7c25180d2618a270d4dcc2dd",
+      "balanced_correct": "4c9d9b2062cddef7b2d851bd64b3903869a34a0107f7aa1d2a9f4b8bd1f0f889"
+    },
+    "date": "2026-10-30"
+  }
+}

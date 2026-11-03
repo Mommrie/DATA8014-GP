@@ -1,0 +1,21 @@
+{
+  "version": "course-study-20261102-v1",
+  "description": "Freeze code, bank, settings and all planned comparisons before first test decoding.",
+  "training_config": "configs/multiround.json",
+  "training_seeds": [15, 16, 17],
+  "core_frequencies": [[1, 1, 1, 1], [4, 2, 1, 1]],
+  "rotation_frequencies": [[1, 4, 2, 1], [1, 1, 4, 2], [2, 1, 1, 4]],
+  "retention_frequencies": [[1, 1, 1, 1], [4, 2, 1, 1]],
+  "retention_policies": ["cumulative", "replay"],
+  "retention_arms": ["pooled_correct", "balanced_correct"],
+  "deployment_weights": [4, 2, 1, 1],
+  "evaluation_rounds": [0, 1, 2, 3, 4],
+  "primary_comparisons": ["pooled_correct - unfiltered", "balanced_correct - pooled_correct"],
+  "primary_outcomes": ["macro_accuracy", "worst_task_accuracy", "rare_task_accuracy"],
+  "uncertainty": "paired seed differences; mean and sample SD; all seeds and missing cells reported; no significance claim from n=3",
+  "rare_definition": "mean accuracy of tasks with minimum proposal weight; undefined for uniform proposals",
+  "test_policy": "all saved rounds after a job finishes training; no best-round selection or protocol changes",
+  "infeasible_policy": "terminate affected arm; report missing rounds and zero support; no truth substitution or zero imputation",
+  "retention_interpretation": "cumulative adds historical generated data; replay replaces 25 percent of sequence budget with initial truths",
+  "extension_policy": "rotations needed for task-identity-independent frequency claims; retention exploratory mechanism follow-up"
+}

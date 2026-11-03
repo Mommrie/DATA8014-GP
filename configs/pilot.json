@@ -1,0 +1,17 @@
+{
+  "model_name": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "seed": 15,
+  "seed_per_cell": 32,
+  "candidate_per_cell": 16,
+  "selection_per_cell": 8,
+  "seed_steps": 120,
+  "update_steps": 40,
+  "micro_batch": 2,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0003,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "max_sequence_tokens": 160,
+  "max_new_tokens": 32
+}
