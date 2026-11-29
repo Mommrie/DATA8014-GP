@@ -1,5 +1,7 @@
 # 证据与示例
 
+- [最终研究结果（27/27）](final-study/README.md)：三 seed 汇总与配对差值、逐轮 CSV、PNG/PDF 图、协议锁及联合校验。下列条目保留对应的历史阶段。
+
 - [锁定Study框架验收与test](STUDY-20261102.md) / [机器摘要](study-a100-20261102.json) / [完整coverage](STUDY-COVERAGE-20261102.md) / [验收截图](study-a100-20261102.png)：三项四轮GPU任务、31项检查、重复运行跳过、本地475结果/35权重/报告重算通过。**Test已在协议锁定后解码；3/27项完成，不是完整三seed研究。**曲线文件`study-q*-20261102.png`对应真实seed ID。
 
 - [扩展题库两轮A100](MULTIROUND-20261102.md) / [独立核验JSON](multiround-a100-20261102.json) / [完成截图](multiround-a100-20261102.png)：seed15、uniform、current，两轮四arm，selection512；完整新包94结果文件与8权重已本地校验，test未解码。10-30的19.2MB包也已在系统Downloads找到并完成本地归档。下方旧段落的“待保存”是历史状态，以上为准。

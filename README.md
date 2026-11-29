@@ -1,5 +1,11 @@
 # DATA8014 Group 15 · 4.6c
 
+**正式实验已于 2026-11-14 完成并核验 27/27 项**（核心 6/6、频率轮换 9/9、保留策略 12/12）。首轮正确性筛选可以放大或抵消任务偏斜。第四轮相对未筛选自训练，pooled correct 在四种偏斜设置下的低频任务平均准确率提升 5.34–7.16 个百分点（三个训练 seed 的配对均值）。
+
+[结果与校验包](artifacts/final-study/README.md) · [主结果表](artifacts/final-study/RESULTS.md) · [最终展示提纲](docs/FINAL-PRESENTATION.md) · [最终报告结构](docs/FINAL-REPORT-OUTLINE.md)
+
+## 框架与历史阶段
+
 **课程项目完整运行框架（11-02续）**：[Study指南](docs/STUDY.md)、[课程要求对照](docs/COURSE-CHECKLIST.md)、[Colab入口](notebooks/study.zh-CN.ipynb)。新增冻结协议/test入口、27项矩阵、initial cache、失败保留与恢复、coverage/配对统计/成本/曲线和分包归档；31项离线检查通过。实际运行覆盖以study报告为准，不能把框架与计划矩阵记为实验全部完成。[自检记录](docs/FRAMEWORK-REVIEW-20261102.md)、[展示提纲](docs/PROPOSAL-TALK.md)、[final写作结构](docs/FINAL-REPORT-OUTLINE.md)、[贡献与AI使用记录](docs/CONTRIBUTIONS.md)。
 
 **验收通过**：[三项四轮GPU/test与本地归档](artifacts/STUDY-20261102.md)。当前3/27项完成（core1/6、rotation0/9、retention2/12）；重复执行重验跳过。75.3MB完整包、475结果文件、35权重及报告重算通过。Test已在协议锁后解码；下方旧“test未查看”仅为对应历史阶段。当前proposal已同步此状态，仍保持3页正文+1页refs。
@@ -10,7 +16,7 @@
 
 研究正确性筛选怎样改变自训练数据的任务构成，以及多轮训练、任务频率/难度和数据保留会怎样影响弱任务。**A100首轮pilot已完成并核验**：有真实seed SFT与单轮更新结果，尚无正式多轮结论。见 [实测记录](artifacts/PILOT-20261028.md)。
 
-## 从哪里开始
+## 早期 pilot 和运行入口
 
 **10-30追加训练强度诊断**：Oracle的LR/步数2×2网格完成；共同改为5e-5、40步后四arm复跑完成，Oracle65.625%、unfiltered56.25%、pooled59.375%、balanced60.9375%，frozen62.5%。Pooled/balanced保住reverse初始3/16，但balanced仅比pooled多对1题，不是有效性证明。见 [完整诊断](artifacts/STRENGTH-20261030.md)。高LR原始包已本地核验；新合并包待保存核验。下一步扩大独立数据和seeds，不继续在64题上无上限调参。
 

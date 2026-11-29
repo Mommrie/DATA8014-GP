@@ -1,5 +1,7 @@
 # 课程项目实验框架
 
+[27/27 完整结果、协议锁和联合校验](../artifacts/final-study/README.md)。
+
 [Colab入口](../notebooks/study.zh-CN.ipynb) · [研究矩阵](../configs/study.json) · [训练参数](../configs/multiround.json) · [Proposal](../proposal/proposal.pdf)
 
 ## 框架解决什么问题

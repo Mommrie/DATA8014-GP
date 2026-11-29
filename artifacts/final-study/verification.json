@@ -1,0 +1,42 @@
+{
+  "verified": true,
+  "frozen_source_verified": true,
+  "lock_sha256": "f262510ed3ed6d3b6cfadcaa897ef078af81bb97bd178a6685b7c9a9945414e7",
+  "test_viewed": true,
+  "completed_jobs_verified": [
+    "s15-q1111-current",
+    "s15-q4211-current",
+    "s16-q1111-current",
+    "s16-q4211-current",
+    "s17-q1111-current",
+    "s17-q4211-current",
+    "s15-q1421-current",
+    "s15-q1142-current",
+    "s15-q2114-current",
+    "s16-q1421-current",
+    "s16-q1142-current",
+    "s16-q2114-current",
+    "s17-q1421-current",
+    "s17-q1142-current",
+    "s17-q2114-current",
+    "s15-q1111-cumulative",
+    "s15-q1111-replay",
+    "s15-q4211-cumulative",
+    "s15-q4211-replay",
+    "s16-q1111-cumulative",
+    "s16-q1111-replay",
+    "s16-q4211-cumulative",
+    "s16-q4211-replay",
+    "s17-q1111-cumulative",
+    "s17-q1111-replay",
+    "s17-q4211-cumulative",
+    "s17-q4211-replay"
+  ],
+  "planned_jobs": 27,
+  "initial_adapter_sha256": {
+    "15": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212",
+    "16": "ff1b3663080dfb309c5e41da9ae209bd6919b3cd990f49302ca759d4daf0db9d",
+    "17": "1a04f4d4532d3df011b510ffe39725fa453b5c24c64bb0c0122fbc5254df9efd"
+  },
+  "same_seed_initial_and_frozen_predictions_verified": true
+}

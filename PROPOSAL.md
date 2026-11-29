@@ -1,5 +1,7 @@
 # Does Correctness Filtering Amplify Task Imbalance during Self-Training?
 
+**最终实验进展**：11-14 完成并核验全部 27 项冻结实验。[完整结果](artifacts/final-study/README.md)另行归档，下文和 proposal PDF 记录提案阶段。
+
 **11-02续轮**：[完整Study框架与验收](artifacts/STUDY-20261102.md)完成3项四轮验证，test已在协议锁后解码并完整归档；31项检查及报告重算通过。当前[英文proposal](proposal/proposal.pdf)已同步这一事实，仍为3页正文+1页refs；研究矩阵仅3/27项完成，不能称完整三seed研究。下方“test未查看”等段落按其历史阶段理解。
 
 **2026-11-02正式稿已完成**：[英文ICLR PDF](proposal/proposal.pdf)、[LaTeX及说明](proposal/README.md)，正文3页+参考文献1页；Guidelines §5五项已覆盖，列名Minggao He与Lanrui Tang，尚未提交。下文是历史中文设计工作稿；最新执行状态以本段、[多轮协议](docs/MULTIROUND.md)和[两轮报告](artifacts/MULTIROUND-20261102.md)为准。A100两轮、独立selection512题完成，pooled/balanced最终macro同为63.09%，不宣称balanced普遍有效。三seed、偏斜频率、retention实跑及确认test入口仍待完成。

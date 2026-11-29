@@ -13,7 +13,7 @@
 | 可复现、能处理失败 | 题库/源码/参数锁、initial cache签名、checkpoint链、失败台账、恢复与独立复核 | 未完成job不记成功、缺失不填零；跨硬件不保证逐bit一致 |
 | 正确性/数据隔离 | 精确最终答案checker、old/seed/candidate/selection/test ID隔离、有限空间容量 | 不是推理链正确性证明；新字符串不等于完整OOD |
 | ICLR2027 proposal ≤3页正文 | 已有正文3页+参考文献1页、全页渲染检查、两位成员列名 | 未代提交；当前稿已同步3/27项锁后验证，旧快照保留 |
-| Final ≤9页正文+repo（如适用） | 代码和自动CSV/JSON/曲线；已存源码manifest | final尚待写作；不能把“框架完成”称“项目完成” |
+| Final ≤9页正文+repo（如适用） | [27/27 项核验结果、CSV/JSON 与曲线](../artifacts/final-study/README.md)；[报告结构](FINAL-REPORT-OUTLINE.md) | 正式报告待写作 |
 | 成员贡献与理解 | 两位成员列名、预留真实贡献记录 | 不按Git提交或AI代写推定贡献；需要双方理解和审阅 |
 | AI使用说明 | 最终报告须说明代码/检查/检索/写作等实际帮助 | 不编造人工验证或隐瞒AI；当前README仅记录写作计划 |
 

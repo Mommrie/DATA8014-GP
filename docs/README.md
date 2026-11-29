@@ -1,5 +1,7 @@
 # 文档
 
+- [最终展示提纲](FINAL-PRESENTATION.md)及[最终实验材料](../artifacts/final-study/RESULTS.md)。
+
 - [STUDY.md](STUDY.md)：协议锁、27项矩阵、initial cache、test边界、恢复、统计和归档。
 - [COURSE-CHECKLIST.md](COURSE-CHECKLIST.md)：课程要求映射及框架/研究完成的边界。
 - [FRAMEWORK-REVIEW-20261102.md](FRAMEWORK-REVIEW-20261102.md)：本轮结构化自检与已知使用限制。

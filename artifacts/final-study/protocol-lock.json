@@ -1,0 +1,705 @@
+{
+  "sha256": "f262510ed3ed6d3b6cfadcaa897ef078af81bb97bd178a6685b7c9a9945414e7",
+  "payload": {
+    "created_utc": "2026-11-02T07:42:00.440368+00:00",
+    "test_viewed_at_lock": false,
+    "plan": {
+      "version": "course-study-20261102-v1",
+      "description": "Freeze code, bank, settings and all planned comparisons before first test decoding.",
+      "training_config": "configs/multiround.json",
+      "training_seeds": [
+        15,
+        16,
+        17
+      ],
+      "core_frequencies": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          1
+        ]
+      ],
+      "rotation_frequencies": [
+        [
+          1,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          4,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          4
+        ]
+      ],
+      "retention_frequencies": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          1
+        ]
+      ],
+      "retention_policies": [
+        "cumulative",
+        "replay"
+      ],
+      "retention_arms": [
+        "pooled_correct",
+        "balanced_correct"
+      ],
+      "deployment_weights": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "evaluation_rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "primary_comparisons": [
+        "pooled_correct - unfiltered",
+        "balanced_correct - pooled_correct"
+      ],
+      "primary_outcomes": [
+        "macro_accuracy",
+        "worst_task_accuracy",
+        "rare_task_accuracy"
+      ],
+      "uncertainty": "paired seed differences; mean and sample SD; all seeds and missing cells reported; no significance claim from n=3",
+      "rare_definition": "mean accuracy of tasks with minimum proposal weight; undefined for uniform proposals",
+      "test_policy": "all saved rounds after a job finishes training; no best-round selection or protocol changes",
+      "infeasible_policy": "terminate affected arm; report missing rounds and zero support; no truth substitution or zero imputation",
+      "retention_interpretation": "cumulative adds historical generated data; replay replaces 25 percent of sequence budget with initial truths",
+      "extension_policy": "rotations needed for task-identity-independent frequency claims; retention exploratory mechanism follow-up"
+    },
+    "training_config": {
+      "protocol_version": "expanded-selection-20261102-v2",
+      "easy_string_sampling": "uniform_unused_strings_not_uniform_lengths; differs from pilot",
+      "training_seeds": [
+        15,
+        16,
+        17
+      ],
+      "data_seed": 8014151102,
+      "rounds": 4,
+      "bank_per_round_cell": 128,
+      "holdout_per_cell": 64,
+      "candidates_per_round": 512,
+      "frequency_weights": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          4,
+          2
+        ],
+        [
+          2,
+          1,
+          1,
+          4
+        ]
+      ],
+      "learning_rate": 5e-05,
+      "update_steps": 40,
+      "generation_batch": 16,
+      "decoding": "greedy_k1_left_padding",
+      "optimizer_policy": "fresh_AdamW_each_round",
+      "evaluation_policy": "selection_only_test_reserved_not_decoded",
+      "retention_options": [
+        "current",
+        "cumulative",
+        "replay"
+      ],
+      "replay_fraction": 0.25
+    },
+    "source_config": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "seed": 15,
+      "seed_per_cell": 32,
+      "expanded_seed_per_cell": 128,
+      "candidate_per_cell": 16,
+      "selection_per_cell": 8,
+      "seed_diagnostic_per_cell": 4,
+      "extra_bank_per_cell": 128,
+      "extra_bank_seed": 801416,
+      "minimum_accepted_per_task": 4,
+      "calibration_steps": 480,
+      "micro_batch": 2,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0003,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "max_sequence_tokens": 160,
+      "max_new_tokens": 32,
+      "short_string_lengths": {
+        "easy": [
+          3,
+          4
+        ],
+        "hard": [
+          5,
+          7
+        ]
+      },
+      "short_string_seed": 801417,
+      "conditions": [
+        [
+          "short_strings",
+          "expanded_seed"
+        ]
+      ],
+      "budget_note": "Exploratory new reverse/sort length domain; new string holdout/candidates, all old IDs excluded. Add/count use original partitions. No direct macro comparison across length domains. Test never evaluated."
+    },
+    "source_question_bank_sha256": "a2c2fafd91a92024fb7d9afedbde8db961d93e6673c55508db4e1d83c88e4d4d",
+    "seed15_adapter_sha256": "3e7b1313ccc7eefc9179537264404cc95d98880de285ccd1cac6aa785cfbc212",
+    "bank_sha256": "95ff292a7c7c08dee2c8f3d655c9a28fa1d18951d5a19a82578be4b40dc29fd7",
+    "capacity": [
+      {
+        "task": "reverse",
+        "difficulty": "easy",
+        "available": 1360,
+        "requested": 640
+      },
+      {
+        "task": "sort",
+        "difficulty": "easy",
+        "available": 1360,
+        "requested": 640
+      }
+    ],
+    "code_sha256": {
+      "code/calibrate.py": "633910c1d631cfe889c1be639b7950f6e4fa3a0ee8702fad2f171dac1ae396e3",
+      "code/filtering.py": "81c5c4db9b34b48e15d4b0a0816afe29e9ba924daafc522321872c08fa7019bf",
+      "code/lm_probe.py": "73cb752059451d676a62a9046f00fdf188ad48df7eedd0090816494c12b87cde",
+      "code/multiround.py": "f144c7f257626c2c78979c709f9d90c66c60faaa4af1f8947f4cfc12ff62e499",
+      "code/oracle_diagnostic.py": "da680f6128a10b7d89a45a675fbc941d65e363c562c24db1c42fcc8ec2237cf9",
+      "code/paired_update.py": "3024f99a74de791f8f8f5d015e3502f964ccea7be0672fcce4656fac3fd467c0",
+      "code/pilot.py": "8ef24f9ec9cf91dd487badb730df29643ce51a280f1445b2b56e537cc269d3b3",
+      "code/study.py": "7674ab4f2eb75bb4f7de06008fc768f82d08beec9a245b2a55662f939df796ea",
+      "code/study_report.py": "044c731eab97cc0c6dd70b23d89d4a3646e93940287b196142dbdd7c91d5ccb5",
+      "code/test_calibration.py": "098709c54f1e7fa2686d7c5a93f65f8f0b0d7bfd9a87e2be7a835de7a039f325",
+      "code/test_filtering.py": "01576635f84e8cea7e9cdca1c827591bc1cd09d3b146357c3e6c91525386bbca",
+      "code/test_multiround.py": "49c06f95e4a84a92aed511b6cd8eec6ea9b9820ac911d9034d8a7dbc9c3ae5a4",
+      "code/test_oracle_diagnostic.py": "e1f8fe5f6ae350668fb956c59c93ae6860b0141dc6c8528ee0868646383f96e2",
+      "code/test_pilot.py": "d0b5050f0309001dad213b2eae4d64444c16ae3b1f1d958ffa14bec4576c8a54",
+      "code/test_probe.py": "c5c7284e6fee12c41d01c5b2c6a16129b258ed8e2f1845195d19f3bef3cabb45",
+      "code/test_study.py": "8c6cf81f2044a987b55de0cde025e444876e83735482aeb25933cdc325d13c52",
+      "configs/calibration-short.json": "2a041ffc50a671ac2d6452c30853061b777f9528ce8260ff2aa4653bea8f9d10",
+      "configs/calibration.json": "8db33845477ef596b20e9e87ae5038689860e830c17e237aa533769b790a2b3a",
+      "configs/multiround.json": "273c317657b5355e1e8c1fecf61d5af76bebe8030421daeaf288640501a4c697",
+      "configs/oracle-diagnostic.json": "114b46a9c8bc50973905ac63a33234d9230ff6d67e94c38be1d951fdd8383299",
+      "configs/pilot.json": "232621b8f2bb99479149a042644008104a47a4e464e91f3f8fe4389d9fd754c6",
+      "configs/probe.json": "b616626e654c01f4827f887cb608f8df5597ba177b65f17b4fc9e1d906d236e5",
+      "configs/study.json": "2ba8ee18ad7a5c3f14e9b4db91b2371bc112cc9b4514b09e554816e218874fba",
+      "requirements-pilot.txt": "c462168d3c364c18b717bb81a7f24dacdc3c4181176bab07d2957644ec3794ce"
+    },
+    "jobs": [
+      {
+        "id": "s15-q1111-current",
+        "tier": "core",
+        "seed": 15,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q4211-current",
+        "tier": "core",
+        "seed": 15,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q1111-current",
+        "tier": "core",
+        "seed": 16,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q4211-current",
+        "tier": "core",
+        "seed": 16,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q1111-current",
+        "tier": "core",
+        "seed": 17,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q4211-current",
+        "tier": "core",
+        "seed": 17,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q1421-current",
+        "tier": "rotation",
+        "seed": 15,
+        "weights": [
+          1,
+          4,
+          2,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q1142-current",
+        "tier": "rotation",
+        "seed": 15,
+        "weights": [
+          1,
+          1,
+          4,
+          2
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q2114-current",
+        "tier": "rotation",
+        "seed": 15,
+        "weights": [
+          2,
+          1,
+          1,
+          4
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q1421-current",
+        "tier": "rotation",
+        "seed": 16,
+        "weights": [
+          1,
+          4,
+          2,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q1142-current",
+        "tier": "rotation",
+        "seed": 16,
+        "weights": [
+          1,
+          1,
+          4,
+          2
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q2114-current",
+        "tier": "rotation",
+        "seed": 16,
+        "weights": [
+          2,
+          1,
+          1,
+          4
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q1421-current",
+        "tier": "rotation",
+        "seed": 17,
+        "weights": [
+          1,
+          4,
+          2,
+          1
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q1142-current",
+        "tier": "rotation",
+        "seed": 17,
+        "weights": [
+          1,
+          1,
+          4,
+          2
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q2114-current",
+        "tier": "rotation",
+        "seed": 17,
+        "weights": [
+          2,
+          1,
+          1,
+          4
+        ],
+        "retention": "current",
+        "arms": [
+          "oracle",
+          "unfiltered",
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q1111-cumulative",
+        "tier": "retention",
+        "seed": 15,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q1111-replay",
+        "tier": "retention",
+        "seed": 15,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q4211-cumulative",
+        "tier": "retention",
+        "seed": 15,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s15-q4211-replay",
+        "tier": "retention",
+        "seed": 15,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q1111-cumulative",
+        "tier": "retention",
+        "seed": 16,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q1111-replay",
+        "tier": "retention",
+        "seed": 16,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q4211-cumulative",
+        "tier": "retention",
+        "seed": 16,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s16-q4211-replay",
+        "tier": "retention",
+        "seed": 16,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q1111-cumulative",
+        "tier": "retention",
+        "seed": 17,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q1111-replay",
+        "tier": "retention",
+        "seed": 17,
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q4211-cumulative",
+        "tier": "retention",
+        "seed": 17,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "cumulative",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      },
+      {
+        "id": "s17-q4211-replay",
+        "tier": "retention",
+        "seed": 17,
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ],
+        "retention": "replay",
+        "arms": [
+          "pooled_correct",
+          "balanced_correct"
+        ]
+      }
+    ]
+  }
+}
