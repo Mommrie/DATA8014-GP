@@ -18,6 +18,8 @@ Each entry is the mean total variation distance to a uniform task mix across see
 
 For the mechanism paragraph, the accepted count for a task equals its candidate count times its acceptance rate. Starting from uniform proposals, uneven acceptance makes the pool skewed. Starting from skewed proposals, higher acceptance for less frequently proposed tasks can offset the imbalance. Sequence sampling and answer lengths further change the exposure that enters the loss. See the [per-seed CSV](per-seed-round.csv).
 
+**Figure caption.** Proposal shares, within-task acceptance rates and accepted-pool shares in round one. Bars are equal-weight means across the three seeds. Under uniform proposals, reverse fell from 25.0% of candidates to 11.8% of the accepted pool while addition rose to 37.7%. Under 4:2:1:1, reverse fell from 50.0% to 32.3%, bringing the mix closer to uniform. [PNG](round1-mechanism.png) · [PDF](round1-mechanism.pdf) · [source counts](round1-mechanism.csv)
+
 ## Table 2. Round-four pooled correct minus unfiltered
 
 Current-round retention. Entries are mean ± sample SD of within-seed differences, in percentage points, for three training seeds. Rare means the tasks assigned the minimum proposal frequency, and is undefined under uniform proposals.
@@ -32,9 +34,13 @@ Current-round retention. Entries are mean ± sample SD of within-seed difference
 
 Use the [uniform curves](curves-q1111-current.pdf) and [main-skew curves](curves-q4211-current.pdf) for the full trajectory. The [rare-task comparison](rare-task-contrasts.pdf) visualizes the four paired contrasts. The main skew illustrates why the rare and worst metrics answer different questions: pooled correct reached 91.54% on rare tasks and 31.51% on the worst task.
 
+Rare-task differences were positive in all 12 seed-by-skew comparisons. The worst-task contrasts included a tie and a decline. Rotations share the same three training seeds and test bank, so the 12 comparisons describe consistency across settings. [Paired effects by seed](PAIRED-BY-SEED.md)
+
 ## Retention and aggregate tradeoffs
 
 In the main skew, pooled correct reached 63.80%, 63.61% and 64.58% final macro accuracy with current, cumulative and replay respectively. Balanced correct reached 63.80%, 62.76% and 63.48%. Report variation and paired comparisons from [summary.json](summary.json). Replay includes initial ground-truth labels, so the comparison combines retention and a change in supervision. The study aligns update and sequence budgets and records actual loss tokens.
+
+See the [balancing and retention analysis](BALANCING-AND-RETENTION.md) for matched-seed effects on macro and worst-task accuracy, plus a concrete comparison of sequence and token budgets.
 
 There were 13 seed/arm/round observations with higher deployment-weighted accuracy and lower rare-task accuracy relative to the same-seed frozen model: six unfiltered, three oracle, three balanced correct and one pooled correct. These are repeated observations inside the study, and they support reporting both metrics. They do not establish a general decline caused by filtering.
 

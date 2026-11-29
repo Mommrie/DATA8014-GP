@@ -20,3 +20,7 @@
 - `events.jsonl` / `suite.json`：冻结、test访问、失败与重试；不能只选成功轨迹。
 
 建议正文以首轮组成表、末轮配对效果表和 uniform、主偏斜的准确率轨迹为核心。附录保留全轮次、全部旋转和资源成本。频率轮换改变低频任务的身份，保留策略只覆盖均匀和主偏斜。多个轮次与测试题共享相应的训练 seed，分析以三个独立训练 seed 为单位。
+
+- 组成分析正文使用[首轮机制图 PDF](../artifacts/final-study/round1-mechanism.pdf)。
+- 主结果附录接入[逐 seed 配对表](../artifacts/final-study/PAIRED-BY-SEED.md)。
+- 保留策略正文引用[平衡、保留与训练预算分析](../artifacts/final-study/BALANCING-AND-RETENTION.md)，完整比较表放附录。
